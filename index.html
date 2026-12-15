@@ -63,6 +63,7 @@ input[type=email],input[type=password]{width:100%;border:1px solid var(--bd);bor
 <button id="go"></button>
 <div id="err" class="err"></div>
 <small id="free"></small>
+<div id="pass" style="margin-top:8px;font-size:14px"></div>
 </div>
 
 <div id="out"></div>
@@ -104,7 +105,13 @@ Object.assign(L.pt,{cam:'📷 Tirar foto',gal:'🖼️ Galeria',hint:'Cartas da 
 Object.assign(L.en,{cam:'📷 Take photo',gal:'🖼️ Gallery',hint:'City hall letters, bills, contracts and taxes. If the camera does not open, allow camera access in your browser settings (icon next to the address).',rest:'{n} of {t} free letters left this month',rmv:'✕ Remove photo',fail:'Could not read the letter right now. Try again with a clearer photo.',priv:'Privacy Policy',dis:'The explanation is AI-generated and may contain errors. Confirm amounts and deadlines with the sender.'});
 Object.assign(L.es,{cam:'📷 Tomar foto',gal:'🖼️ Galería',hint:'Cartas del ayuntamiento, facturas, contratos e impuestos. Si la cámara no se abre, permite el acceso a la cámara en los ajustes del navegador.',rest:'Quedan {n} de {t} cartas gratis este mes',rmv:'✕ Quitar foto',fail:'No se pudo leer la carta ahora. Inténtalo con una foto más nítida.',priv:'Política de privacidad',dis:'La explicación la genera una IA y puede tener errores. Confirma importes y plazos con el remitente.'});
 Object.assign(L.ja,{cam:'📷 撮影',gal:'🖼️ ギャラリー',hint:'役所の通知、請求書、契約書、税金など。カメラが開かない場合は、ブラウザの設定でカメラを許可してください。',rest:'今月の無料は残り{n}/{t}通',rmv:'✕ 写真を削除',fail:'今は手紙を読み取れませんでした。鮮明な写真でもう一度お試しください。',priv:'プライバシーポリシー',dis:'説明はAIが作成しており、誤りがある場合があります。金額や期限は送付元に確認してください。'});
-const FREE=3;
+Object.assign(L.pt,{passon:'✅ Passe ativo até {d}',buy:'Comprar passe de 30 dias',lim:'Você usou todas as cartas deste mês. Compre um passe de 30 dias para continuar.'});
+Object.assign(L.en,{passon:'✅ Pass active until {d}',buy:'Buy a 30-day pass',lim:'You used all your letters this month. Buy a 30-day pass to continue.'});
+Object.assign(L.es,{passon:'✅ Pase activo hasta {d}',buy:'Comprar pase de 30 días',lim:'Usaste todas las cartas de este mes. Compra un pase de 30 días para continuar.'});
+Object.assign(L.ja,{passon:'✅ パス有効期限：{d}',buy:'30日パスを購入',lim:'今月の分を使い切りました。続けるには30日パスをご購入ください。'});
+const FREE=3,PASS_LIMIT=50,PAY='';
+let ATE=null;
+function lim(){return ATE&&new Date(ATE)>new Date()?PASS_LIMIT:FREE}
 let blob=null,lang='pt',H=[],Q={m:'',n:0},REM=3;
 function ld(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
 function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
@@ -116,7 +123,10 @@ function left(){return REM}
 function ui(){
   $('sub').textContent=t('sub');$('pk').textContent=t('gal');$('pkc').textContent=t('cam');$('pks').textContent=t('hint');$('rm').textContent=t('rmv');$('pl').textContent=t('priv');
   $('t').placeholder=t('ph');$('go').textContent=t('go');$('dis').textContent=t('dis');
-  $('free').textContent=t('rest').replace('{n}',left()).replace('{t}',FREE);
+  $('free').textContent=t('rest').replace('{n}',left()).replace('{t}',lim());
+  const pe=$('pass');pe.textContent='';
+  if(lim()===PASS_LIMIT){pe.textContent=t('passon').replace('{d}',new Date(ATE).toLocaleDateString())}
+  else if(PAY){const a=document.createElement('a');a.href=PAY+(PAY.includes('?')?'&':'?')+'prefilled_email='+encodeURIComponent(ld('em',''));a.target='_blank';a.rel='noopener';a.textContent=t('buy');pe.appendChild(a)}
   document.documentElement.lang=lang;document.documentElement.dir=(lang==='ar'||lang==='ur'||lang==='fa')?'rtl':'ltr';
   $('nm').textContent='📮 '+t('nm');document.title=t('nm');$('at').textContent=t('at');$('em').placeholder=t('em');$('pw').placeholder=t('pw');$('li').textContent=t('login');$('su').textContent=t('signup');$('lo').textContent=t('logout');
   
@@ -209,7 +219,7 @@ async function auth(kind){
   try{
     const r=await fetch(SB+(kind==='in'?'/auth/v1/token?grant_type=password':'/auth/v1/signup'),{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({email:e,password:p})});
     const d=await r.json();
-    if(d.access_token){setS(d);gate();return}
+    if(d.access_token){setS(d);sv('em',e);gate();return}
     if(kind==='up'&&r.ok){er.style.color='var(--mut)';er.textContent=t('chk');return}
     er.textContent=d.msg||d.error_description||d.message||t('bad');
   }catch(x){er.textContent='Error: '+x.message}
@@ -219,7 +229,8 @@ async function loadAll(){
     const r=await api('/rest/v1/cartas?select=*&order=created_at.desc&limit=30');const rows=await r.json();
     if(Array.isArray(rows))H=rows.map(x=>({id:x.id,date:(x.created_at||'').slice(0,10),tipo:x.tipo,resumo:x.resumo,prazo:x.prazo,iso:x.prazo_iso,valor:x.valor,acoes:x.acoes,atencao:x.atencao,traducao:x.traducao}));
     const u=await api('/rest/v1/uso?select=qtd&mes=eq.'+ym());const ur=await u.json();
-    REM=Math.max(0,FREE-((Array.isArray(ur)&&ur[0]&&ur[0].qtd)||0));
+    try{const pr=await api('/rest/v1/planos?select=ate');const pj=await pr.json();ATE=(Array.isArray(pj)&&pj[0])?pj[0].ate:null}catch(e){}
+    REM=Math.max(0,lim()-((Array.isArray(ur)&&ur[0]&&ur[0].qtd)||0));
   }catch(e){}
   ui();
 }
