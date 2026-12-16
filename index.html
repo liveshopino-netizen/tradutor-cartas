@@ -109,7 +109,11 @@ Object.assign(L.pt,{passon:'✅ Passe ativo até {d}',buy:'Comprar passe de 30 d
 Object.assign(L.en,{passon:'✅ Pass active until {d}',buy:'Buy a 30-day pass',lim:'You used all your letters this month. Buy a 30-day pass to continue.'});
 Object.assign(L.es,{passon:'✅ Pase activo hasta {d}',buy:'Comprar pase de 30 días',lim:'Usaste todas las cartas de este mes. Compra un pase de 30 días para continuar.'});
 Object.assign(L.ja,{passon:'✅ パス有効期限：{d}',buy:'30日パスを購入',lim:'今月の分を使い切りました。続けるには30日パスをご購入ください。'});
-const FREE=3,PASS_LIMIT=50,PAY='';
+Object.assign(L.pt,{restp:'Restam {n} de {t} cartas neste mês'});
+Object.assign(L.en,{restp:'{n} of {t} letters left this month'});
+Object.assign(L.es,{restp:'Quedan {n} de {t} cartas este mes'});
+Object.assign(L.ja,{restp:'今月の残りは{n}/{t}通'});
+const FREE=3,PASS_LIMIT=50,PAY='https://buy.stripe.com/test_dRmbJ16qF9d54FHdoi6EU00';
 let ATE=null;
 function lim(){return ATE&&new Date(ATE)>new Date()?PASS_LIMIT:FREE}
 let blob=null,lang='pt',H=[],Q={m:'',n:0},REM=3;
@@ -123,7 +127,7 @@ function left(){return REM}
 function ui(){
   $('sub').textContent=t('sub');$('pk').textContent=t('gal');$('pkc').textContent=t('cam');$('pks').textContent=t('hint');$('rm').textContent=t('rmv');$('pl').textContent=t('priv');
   $('t').placeholder=t('ph');$('go').textContent=t('go');$('dis').textContent=t('dis');
-  $('free').textContent=t('rest').replace('{n}',left()).replace('{t}',lim());
+  $('free').textContent=t(lim()===PASS_LIMIT?'restp':'rest').replace('{n}',left()).replace('{t}',lim());
   const pe=$('pass');pe.textContent='';
   if(lim()===PASS_LIMIT){pe.textContent=t('passon').replace('{d}',new Date(ATE).toLocaleDateString())}
   else if(PAY){const a=document.createElement('a');a.href=PAY+(PAY.includes('?')?'&':'?')+'prefilled_email='+encodeURIComponent(ld('em',''));a.target='_blank';a.rel='noopener';a.textContent=t('buy');pe.appendChild(a)}
