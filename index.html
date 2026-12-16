@@ -40,6 +40,8 @@ details{border-bottom:1px solid var(--bd);padding:8px 0}
 summary{cursor:pointer;font-weight:600}
 small{color:var(--mut)}
 a{color:var(--ac)}
+.buy{display:block;text-align:center;background:var(--ac);color:#fff;text-decoration:none;font-weight:700;font-size:16px;border-radius:10px;padding:14px 16px;margin-top:10px}
+.warnbox{background:var(--warn);border-radius:10px;padding:10px 12px;margin-top:10px;font-weight:600;font-size:14px}
 .pickrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .pickrow label.pick{padding:20px 6px;border-style:solid;background:var(--bg)}
 #pks{color:var(--mut);font-size:13px;margin-top:10px}
@@ -113,7 +115,8 @@ Object.assign(L.pt,{restp:'Restam {n} de {t} cartas neste mês'});
 Object.assign(L.en,{restp:'{n} of {t} letters left this month'});
 Object.assign(L.es,{restp:'Quedan {n} de {t} cartas este mes'});
 Object.assign(L.ja,{restp:'今月の残りは{n}/{t}通'});
-const FREE=3,PASS_LIMIT=50,PAY='https://buy.stripe.com/test_dRmbJ16qF9d54FHdoi6EU00';
+['zh','vi','tl','ko','id'].forEach(k=>{delete L[k].lim});
+const FREE=3,PASS_LIMIT=50,PRICE='¥580',PAY='https://buy.stripe.com/test_dRmbJ16qF9d54FHdoi6EU00';
 let ATE=null;
 function lim(){return ATE&&new Date(ATE)>new Date()?PASS_LIMIT:FREE}
 let blob=null,lang='pt',H=[],Q={m:'',n:0},REM=3;
@@ -130,7 +133,7 @@ function ui(){
   $('free').textContent=t(lim()===PASS_LIMIT?'restp':'rest').replace('{n}',left()).replace('{t}',lim());
   const pe=$('pass');pe.textContent='';
   if(lim()===PASS_LIMIT){pe.textContent=t('passon').replace('{d}',new Date(ATE).toLocaleDateString())}
-  else if(PAY){const a=document.createElement('a');a.href=PAY+(PAY.includes('?')?'&':'?')+'prefilled_email='+encodeURIComponent(ld('em',''));a.target='_blank';a.rel='noopener';a.textContent=t('buy');pe.appendChild(a)}
+  else if(PAY){const a=document.createElement('a');a.href=PAY+(PAY.includes('?')?'&':'?')+'prefilled_email='+encodeURIComponent(ld('em',''));a.target='_blank';a.rel='noopener';a.className='buy';a.textContent='⭐ '+t('buy')+' · '+PRICE;if(left()<=0){pe.appendChild(mk('div',t('lim'),'warnbox'))}pe.appendChild(a)}
   document.documentElement.lang=lang;document.documentElement.dir=(lang==='ar'||lang==='ur'||lang==='fa')?'rtl':'ltr';
   $('nm').textContent='📮 '+t('nm');document.title=t('nm');$('at').textContent=t('at');$('em').placeholder=t('em');$('pw').placeholder=t('pw');$('li').textContent=t('login');$('su').textContent=t('signup');$('lo').textContent=t('logout');
   
