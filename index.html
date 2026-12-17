@@ -40,6 +40,15 @@ details{border-bottom:1px solid var(--bd);padding:8px 0}
 summary{cursor:pointer;font-weight:600}
 small{color:var(--mut)}
 a{color:var(--ac)}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tab{margin:0;background:var(--card);color:var(--tx);border:1px solid var(--bd)}
+.tab.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.langrow{display:flex;gap:8px;align-items:center}
+.langrow select{flex:1;max-width:none;padding:10px}
+#swap{width:44px;margin:0;padding:8px;flex:none}
+#mic{width:60px;height:60px;border-radius:50%;padding:0;margin:14px auto 0;display:block;font-size:26px}
+#mic.on{animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.45}}
 .buy{display:block;text-align:center;background:var(--ac);color:#fff;text-decoration:none;font-weight:700;font-size:16px;border-radius:10px;padding:14px 16px;margin-top:10px}
 .warnbox{background:var(--warn);border-radius:10px;padding:10px 12px;margin-top:10px;font-weight:600;font-size:14px}
 .pickrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -54,6 +63,8 @@ input[type=email],input[type=password]{width:100%;border:1px solid var(--bd);bor
 <select id="lang" aria-label="Language"></select></div>
 <div id="auth" class="card"><h3 id="at"></h3><input id="em" type="email" autocomplete="email"><input id="pw" type="password" autocomplete="current-password"><button id="li"></button><button id="su" class="s"></button><div id="aerr" class="err"></div></div>
 <div id="app" style="display:none">
+<div class="tabs"><button id="tc" class="tab on"></button><button id="tt" class="tab"></button></div>
+<div id="vcarta">
 <p class="sub" id="sub"></p>
 
 <div class="card">
@@ -71,6 +82,23 @@ input[type=email],input[type=password]{width:100%;border:1px solid var(--bd);bor
 <div id="out"></div>
 <div id="dls" class="card" style="display:none"></div>
 <div id="hist" class="card" style="display:none"></div>
+</div>
+<div id="vtrad" style="display:none">
+<div class="card">
+<div class="langrow"><select id="from"></select><button id="swap" class="s" aria-label="swap">⇄</button><select id="to"></select></div>
+<textarea id="tt_in"></textarea>
+<button id="paste" class="s"></button>
+<button id="mic" aria-label="mic"></button>
+<div class="pickrow" style="margin-top:14px"><label class="pick" for="tfc"><strong id="tcam"></strong></label><label class="pick" for="tfg"><strong id="tgal"></strong></label></div>
+<input id="tfc" type="file" accept="image/*" capture="environment"><input id="tfg" type="file" accept="image/*">
+<button id="tgo"></button>
+<div id="terr" class="err"></div>
+<small id="tfree"></small>
+<div id="tpass" style="margin-top:8px"></div>
+</div>
+<div id="tout"></div>
+</div>
+
 <p class="sub"><small id="dis"></small><br><small><a id="pl" href="privacy.html"></a></small></p>
 <button id="lo" class="s"></button>
 </div>
@@ -115,10 +143,16 @@ Object.assign(L.pt,{restp:'Restam {n} de {t} cartas neste mês'});
 Object.assign(L.en,{restp:'{n} of {t} letters left this month'});
 Object.assign(L.es,{restp:'Quedan {n} de {t} cartas este mes'});
 Object.assign(L.ja,{restp:'今月の残りは{n}/{t}通'});
+Object.assign(L.pt,{tabc:'📮 Carta',tabt:'🌐 Tradutor',paste:'Colar',mic:'Falar',tph:'Digite ou fale o texto',tgo:'Traduzir',auto:'Detectar idioma',trest:'Restam {n} de {t} traduções grátis neste mês',tunl:'✅ Traduções ilimitadas com o passe',tlim:'Você usou as traduções grátis deste mês. Compre um passe para continuar.',micdeny:'Permita o microfone nas configurações do navegador (ícone ao lado do endereço).',micfail:'Não foi possível usar o microfone neste aparelho.',copy:'Copiar',listen:'🔊 Ouvir',yomi:'Leitura'});
+Object.assign(L.en,{tabc:'📮 Letter',tabt:'🌐 Translator',paste:'Paste',mic:'Speak',tph:'Type or speak the text',tgo:'Translate',auto:'Detect language',trest:'{n} of {t} free translations left this month',tunl:'✅ Unlimited translations with the pass',tlim:'You used your free translations this month. Buy a pass to continue.',micdeny:'Allow the microphone in your browser settings (icon next to the address).',micfail:'The microphone cannot be used on this device.',copy:'Copy',listen:'🔊 Listen',yomi:'Reading'});
+Object.assign(L.es,{tabc:'📮 Carta',tabt:'🌐 Traductor',paste:'Pegar',mic:'Hablar',tph:'Escribe o habla el texto',tgo:'Traducir',auto:'Detectar idioma',trest:'Quedan {n} de {t} traducciones gratis este mes',tunl:'✅ Traducciones ilimitadas con el pase',tlim:'Usaste las traducciones gratis de este mes. Compra un pase para continuar.',micdeny:'Permite el micrófono en los ajustes del navegador.',micfail:'No se puede usar el micrófono en este dispositivo.',copy:'Copiar',listen:'🔊 Escuchar',yomi:'Lectura'});
+Object.assign(L.ja,{tabc:'📮 手紙',tabt:'🌐 翻訳',paste:'貼り付け',mic:'話す',tph:'文章を入力または音声入力',tgo:'翻訳する',auto:'言語を自動検出',trest:'今月の無料翻訳は残り{n}/{t}回',tunl:'✅ パスで翻訳し放題',tlim:'今月の無料翻訳を使い切りました。続けるにはパスをご購入ください。',micdeny:'ブラウザの設定でマイクを許可してください。',micfail:'この端末ではマイクを使えません。',copy:'コピー',listen:'🔊 再生',yomi:'読み方'});
 ['zh','vi','tl','ko','id'].forEach(k=>{delete L[k].lim});
 const FREE=3,PASS_LIMIT=50,PRICE='¥580',PAY='https://buy.stripe.com/test_dRmbJ16qF9d54FHdoi6EU00';
 let ATE=null;
 function lim(){return ATE&&new Date(ATE)>new Date()?PASS_LIMIT:FREE}
+const TFREE=3,TPASS=1000;let TREM=3;
+function tlim(){return lim()===PASS_LIMIT?TPASS:TFREE}
 let blob=null,lang='pt',H=[],Q={m:'',n:0},REM=3;
 function ld(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
 function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
@@ -137,6 +171,12 @@ function ui(){
   document.documentElement.lang=lang;document.documentElement.dir=(lang==='ar'||lang==='ur'||lang==='fa')?'rtl':'ltr';
   $('nm').textContent='📮 '+t('nm');document.title=t('nm');$('at').textContent=t('at');$('em').placeholder=t('em');$('pw').placeholder=t('pw');$('li').textContent=t('login');$('su').textContent=t('signup');$('lo').textContent=t('logout');
   
+  $('tc').textContent=t('tabc');$('tt').textContent=t('tabt');
+  $('paste').textContent='📋 '+t('paste');$('mic').textContent='🎤';$('mic').title=t('mic');
+  $('tt_in').placeholder=t('tph');$('tgo').textContent=t('tgo');$('tcam').textContent=t('cam');$('tgal').textContent=t('gal');
+  $('from').options[0].textContent='🌐 '+t('auto');
+  $('tfree').textContent=lim()===PASS_LIMIT?t('tunl'):t('trest').replace('{n}',TREM).replace('{t}',TFREE);
+  const tp=$('tpass');tp.textContent='';if(lim()!==PASS_LIMIT&&PAY){tp.appendChild(buyA())}
   drawDl();drawHist();
 }
 function card(d,box){
@@ -238,6 +278,7 @@ async function loadAll(){
     const u=await api('/rest/v1/uso?select=qtd&mes=eq.'+ym());const ur=await u.json();
     try{const pr=await api('/rest/v1/planos?select=ate');const pj=await pr.json();ATE=(Array.isArray(pj)&&pj[0])?pj[0].ate:null}catch(e){}
     REM=Math.max(0,lim()-((Array.isArray(ur)&&ur[0]&&ur[0].qtd)||0));
+    try{const tu=await api('/rest/v1/uso?select=qtd&mes=eq.t-'+ym());const tj=await tu.json();TREM=Math.max(0,tlim()-((Array.isArray(tj)&&tj[0]&&tj[0].qtd)||0))}catch(e){}
   }catch(e){}
   ui();
 }
@@ -260,12 +301,65 @@ $('go').addEventListener('click',async()=>{
   }catch(e){console.error(e);err.textContent=t('fail')+' ['+String((e&&e.message)||'').slice(0,60)+']'}
   finally{btn.disabled=false;btn.textContent=t('go')}
 });
+
+const BCP={pt:'pt-BR',en:'en-US',es:'es-ES',ja:'ja-JP',zh:'zh-CN','zh-TW':'zh-TW',ko:'ko-KR',vi:'vi-VN',tl:'fil-PH',id:'id-ID',ne:'ne-NP',th:'th-TH',hi:'hi-IN',bn:'bn-BD',my:'my-MM',fr:'fr-FR',de:'de-DE',it:'it-IT',ru:'ru-RU',ar:'ar-SA',tr:'tr-TR',pl:'pl-PL',km:'km-KH',si:'si-LK',ur:'ur-PK',fa:'fa-IR',uk:'uk-UA'};
+function buyA(){const a=document.createElement('a');a.href=PAY+(PAY.includes('?')?'&':'?')+'prefilled_email='+encodeURIComponent(ld('em',''));a.target='_blank';a.rel='noopener';a.className='buy';a.textContent='⭐ '+t('buy')+' · '+PRICE;return a}
+function tab(w){$('vcarta').style.display=w==='c'?'block':'none';$('vtrad').style.display=w==='t'?'block':'none';$('tc').classList.toggle('on',w==='c');$('tt').classList.toggle('on',w==='t')}
+$('tc').onclick=()=>tab('c');$('tt').onclick=()=>tab('t');
+function popLang(){
+  const f=$('from'),o=$('to');
+  const a0=document.createElement('option');a0.value='auto';a0.textContent='🌐';f.appendChild(a0);
+  Object.keys(LN).forEach(k=>{[f,o].forEach(sl=>{const op=document.createElement('option');op.value=k;op.textContent=(FL[k]||'🌐')+' '+LN[k];sl.appendChild(op)})});
+}
+$('swap').onclick=()=>{const f=$('from').value,o=$('to').value;if(f==='auto'){$('from').value=o;$('to').value=lang===o?'ja':lang}else{$('from').value=o;$('to').value=f}};
+let tblob=null;
+function tpick(e){const f=e.target.files[0];if(!f)return;tblob=f;$('terr').style.color='var(--mut)';$('terr').textContent=t('ok');e.target.value=''}
+$('tfc').addEventListener('change',tpick);$('tfg').addEventListener('change',tpick);
+$('paste').onclick=async()=>{try{const x=await navigator.clipboard.readText();$('tt_in').value=x}catch(e){}};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let rec=null,listening=false;
+if(!SR)$('mic').style.display='none';
+$('mic').onclick=()=>{
+  if(listening&&rec){rec.stop();return}
+  const er=$('terr');er.textContent='';
+  rec=new SR();const f=$('from').value;rec.lang=BCP[f==='auto'?lang:f]||'en-US';
+  rec.interimResults=true;rec.continuous=false;
+  const base=$('tt_in').value;
+  rec.onstart=()=>{listening=true;$('mic').classList.add('on')};
+  rec.onresult=e=>{let x='';for(const r of e.results)x+=r[0].transcript;$('tt_in').value=(base?base+' ':'')+x};
+  rec.onend=()=>{listening=false;$('mic').classList.remove('on')};
+  rec.onerror=e=>{er.style.color='var(--ac)';er.textContent=(e.error==='not-allowed'||e.error==='service-not-allowed')?t('micdeny'):t('micfail')};
+  try{rec.start()}catch(x){}
+};
+$('tgo').onclick=async()=>{
+  const er=$('terr');er.style.color='var(--ac)';er.textContent='';$('tout').textContent='';
+  const txt=$('tt_in').value.trim();
+  if(!tblob&&!txt){er.textContent=t('need');return}
+  const b=$('tgo');b.disabled=true;b.textContent=t('busy');
+  try{
+    const f=$('from').value,to=$('to').value;
+    const body={text:txt||undefined,from:f==='auto'?'auto':ENN[f],to:ENN[to],toCode:to};
+    if(tblob){body.image=await b64(await shrink(tblob));body.media_type='image/jpeg'}
+    const r=await api('/functions/v1/traduzir',{method:'POST',body:JSON.stringify(body)});
+    let d={};try{d=await r.json()}catch(e){}
+    if(r.status===402){TREM=0;ui();er.textContent=t('tlim');return}
+    if(!r.ok||d.traducao==null){console.error(d);er.textContent=t('fail')+' ['+String(d.error||r.status).slice(0,60)+']';return}
+    const c=mk('div',null,'card');
+    const big=mk('p',d.traducao);big.style.cssText='font-size:19px;margin:0;white-space:pre-wrap';c.appendChild(big);
+    if(d.leitura){c.appendChild(mk('h2',t('yomi')));c.appendChild(mk('p',d.leitura)).style.margin='0'}
+    const cb=mk('button',t('copy'),'s');cb.onclick=()=>{try{navigator.clipboard.writeText(d.traducao)}catch(e){}};c.appendChild(cb);
+    if(window.speechSynthesis){const sb=mk('button',t('listen'),'s');sb.onclick=()=>{const u=new SpeechSynthesisUtterance(d.traducao);u.lang=BCP[to]||'en-US';speechSynthesis.cancel();speechSynthesis.speak(u)};c.appendChild(sb)}
+    $('tout').appendChild(c);
+    tblob=null;TREM=Math.max(0,tlim()===TPASS?TPASS:(d.restantes!=null?d.restantes:0));ui();
+  }catch(e){console.error(e);er.textContent=t('fail')+' ['+String((e&&e.message)||'').slice(0,60)+']'}
+  finally{b.disabled=false;b.textContent=t('tgo')}
+};
 const sel=$('lang');
 const FL={pt:'🇧🇷',en:'🇺🇸',es:'🇪🇸',ja:'🇯🇵',zh:'🇨🇳','zh-TW':'🇹🇼',ko:'🇰🇷',vi:'🇻🇳',tl:'🇵🇭',id:'🇮🇩',ne:'🇳🇵',th:'🇹🇭',hi:'🇮🇳',bn:'🇧🇩',my:'🇲🇲',fr:'🇫🇷',de:'🇩🇪',it:'🇮🇹',ru:'🇷🇺',ar:'🇸🇦',tr:'🇹🇷',pl:'🇵🇱',km:'🇰🇭',si:'🇱🇰',ur:'🇵🇰',fa:'🇮🇷',uk:'🇺🇦'};
 Object.keys(LN).forEach(k=>{const o=mk('option',(FL[k]||'🌐')+' '+LN[k]);o.value=k;sel.appendChild(o)});
 H=[];
 lang=ld('l',null)||(()=>{const n=(navigator.language||'pt').slice(0,2);return LN[n]?n:'pt'})();
-sel.value=lang;
+popLang();sel.value=lang;$('from').value=lang;$('to').value=lang==='ja'?'en':'ja';
 sel.onchange=()=>{lang=sel.value;sv('l',lang);ui()};
 ui();gate();
 </script>
