@@ -22,7 +22,8 @@ a{color:var(--ac)}mark{background:#fff4a8;color:#000;padding:0 3px;border-radius
 <p class="mut">App: Tradutor de Cartas e Documentos · Última atualização: 14 de dezembro de 2026 · <a href="#en">English version below</a></p>
 
 <h2>1. Quem somos</h2>
-<p>O app é operado por <mark>Nacaya Feris </mark>, em Aichi, Japão. Contato para assuntos de privacidade: <mark>[liveshopino@gmail.com]</mark>.</p>
+<p>O app é operado por <markliveshopino
+></mark>, em Aichi, Japão. Contato para assuntos de privacidade: <mark>[liveshopino@gmail.com]</mark>.</p>
 
 <h2>2. O que o app faz</h2>
 <p>Você envia a foto ou o texto de uma carta ou documento em japonês e recebe uma explicação no idioma que escolher: o que é, o que fazer, valores e prazos.</p>
@@ -76,7 +77,7 @@ a{color:var(--ac)}mark{background:#fff4a8;color:#000;padding:0 3px;border-radius
 <p class="mut">App: Tradutor de Cartas e Documentos (Japan Letter &amp; Document Translator) · Last updated: December 14, 2026</p>
 
 <h2>1. Who we are</h2>
-<p>The app is operated by <mark>[Nacaya Feris </mark>, in Aichi, Japan. Privacy contact: <mark>[liveshopino@gmail.comL]</mark>.</p>
+<p>The app is operated by <mark>[Liveshopino Nacaya </mark>, in Aichi, Japan. Privacy contact: <mark>[liveshopino@gmail.comL]</mark>.</p>
 
 <h2>2. What the app does</h2>
 <p>You upload a photo or text of a Japanese letter or document and get an explanation in your chosen language: what it is, what to do, amounts and deadlines.</p>
