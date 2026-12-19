@@ -143,12 +143,16 @@ Object.assign(L.pt,{restp:'Restam {n} de {t} cartas neste mês'});
 Object.assign(L.en,{restp:'{n} of {t} letters left this month'});
 Object.assign(L.es,{restp:'Quedan {n} de {t} cartas este mes'});
 Object.assign(L.ja,{restp:'今月の残りは{n}/{t}通'});
+Object.assign(L.pt,{buyy:'Passe anual (365 dias)',savey:'Economize ¥1.960 por ano em relação ao mensal'});
+Object.assign(L.en,{buyy:'Annual pass (365 days)',savey:'Save ¥1,960 a year compared with monthly'});
+Object.assign(L.es,{buyy:'Pase anual (365 días)',savey:'Ahorra ¥1.960 al año frente al mensual'});
+Object.assign(L.ja,{buyy:'年間パス（365日）',savey:'月払いより年間で¥1,960お得'});
 Object.assign(L.pt,{tabc:'📮 Carta',tabt:'🌐 Tradutor',paste:'Colar',mic:'Falar',tph:'Digite ou fale o texto',tgo:'Traduzir',auto:'Detectar idioma',trest:'Restam {n} de {t} traduções grátis neste mês',tunl:'✅ Traduções ilimitadas com o passe',tlim:'Você usou as traduções grátis deste mês. Compre um passe para continuar.',micdeny:'Permita o microfone nas configurações do navegador (ícone ao lado do endereço).',micfail:'Não foi possível usar o microfone neste aparelho.',copy:'Copiar',listen:'🔊 Ouvir',yomi:'Leitura'});
 Object.assign(L.en,{tabc:'📮 Letter',tabt:'🌐 Translator',paste:'Paste',mic:'Speak',tph:'Type or speak the text',tgo:'Translate',auto:'Detect language',trest:'{n} of {t} free translations left this month',tunl:'✅ Unlimited translations with the pass',tlim:'You used your free translations this month. Buy a pass to continue.',micdeny:'Allow the microphone in your browser settings (icon next to the address).',micfail:'The microphone cannot be used on this device.',copy:'Copy',listen:'🔊 Listen',yomi:'Reading'});
 Object.assign(L.es,{tabc:'📮 Carta',tabt:'🌐 Traductor',paste:'Pegar',mic:'Hablar',tph:'Escribe o habla el texto',tgo:'Traducir',auto:'Detectar idioma',trest:'Quedan {n} de {t} traducciones gratis este mes',tunl:'✅ Traducciones ilimitadas con el pase',tlim:'Usaste las traducciones gratis de este mes. Compra un pase para continuar.',micdeny:'Permite el micrófono en los ajustes del navegador.',micfail:'No se puede usar el micrófono en este dispositivo.',copy:'Copiar',listen:'🔊 Escuchar',yomi:'Lectura'});
 Object.assign(L.ja,{tabc:'📮 手紙',tabt:'🌐 翻訳',paste:'貼り付け',mic:'話す',tph:'文章を入力または音声入力',tgo:'翻訳する',auto:'言語を自動検出',trest:'今月の無料翻訳は残り{n}/{t}回',tunl:'✅ パスで翻訳し放題',tlim:'今月の無料翻訳を使い切りました。続けるにはパスをご購入ください。',micdeny:'ブラウザの設定でマイクを許可してください。',micfail:'この端末ではマイクを使えません。',copy:'コピー',listen:'🔊 再生',yomi:'読み方'});
 ['zh','vi','tl','ko','id'].forEach(k=>{delete L[k].lim});
-const FREE=3,PASS_LIMIT=50,PRICE='¥580',PAY='https://buy.stripe.com/test_dRmbJ16qF9d54FHdoi6EU00';
+const FREE=3,PASS_LIMIT=50,PRICE='¥580',PRICEY='¥5.000',PAYY='',PAY='https://buy.stripe.com/test_dRmbJ16qF9d54FHdoi6EU00';
 let ATE=null;
 function lim(){return ATE&&new Date(ATE)>new Date()?PASS_LIMIT:FREE}
 const TFREE=3,TPASS=1000;let TREM=3;
@@ -167,7 +171,7 @@ function ui(){
   $('free').textContent=t(lim()===PASS_LIMIT?'restp':'rest').replace('{n}',left()).replace('{t}',lim());
   const pe=$('pass');pe.textContent='';
   if(lim()===PASS_LIMIT){pe.textContent=t('passon').replace('{d}',new Date(ATE).toLocaleDateString())}
-  else if(PAY){const a=document.createElement('a');a.href=PAY+(PAY.includes('?')?'&':'?')+'prefilled_email='+encodeURIComponent(ld('em',''));a.target='_blank';a.rel='noopener';a.className='buy';a.textContent='⭐ '+t('buy')+' · '+PRICE;if(left()<=0){pe.appendChild(mk('div',t('lim'),'warnbox'))}pe.appendChild(a)}
+  else if(PAY){if(left()<=0){pe.appendChild(mk('div',t('lim'),'warnbox'))}buyBtns().forEach(x=>pe.appendChild(x))}
   document.documentElement.lang=lang;document.documentElement.dir=(lang==='ar'||lang==='ur'||lang==='fa')?'rtl':'ltr';
   $('nm').textContent='📮 '+t('nm');document.title=t('nm');$('at').textContent=t('at');$('em').placeholder=t('em');$('pw').placeholder=t('pw');$('li').textContent=t('login');$('su').textContent=t('signup');$('lo').textContent=t('logout');
   
@@ -176,7 +180,7 @@ function ui(){
   $('tt_in').placeholder=t('tph');$('tgo').textContent=t('tgo');$('tcam').textContent=t('cam');$('tgal').textContent=t('gal');
   $('from').options[0].textContent='🌐 '+t('auto');
   $('tfree').textContent=lim()===PASS_LIMIT?t('tunl'):t('trest').replace('{n}',TREM).replace('{t}',TFREE);
-  const tp=$('tpass');tp.textContent='';if(lim()!==PASS_LIMIT&&PAY){tp.appendChild(buyA())}
+  const tp=$('tpass');tp.textContent='';if(lim()!==PASS_LIMIT&&PAY){buyBtns().forEach(x=>tp.appendChild(x))}
   drawDl();drawHist();
 }
 function card(d,box){
@@ -303,7 +307,12 @@ $('go').addEventListener('click',async()=>{
 });
 
 const BCP={pt:'pt-BR',en:'en-US',es:'es-ES',ja:'ja-JP',zh:'zh-CN','zh-TW':'zh-TW',ko:'ko-KR',vi:'vi-VN',tl:'fil-PH',id:'id-ID',ne:'ne-NP',th:'th-TH',hi:'hi-IN',bn:'bn-BD',my:'my-MM',fr:'fr-FR',de:'de-DE',it:'it-IT',ru:'ru-RU',ar:'ar-SA',tr:'tr-TR',pl:'pl-PL',km:'km-KH',si:'si-LK',ur:'ur-PK',fa:'fa-IR',uk:'uk-UA'};
-function buyA(){const a=document.createElement('a');a.href=PAY+(PAY.includes('?')?'&':'?')+'prefilled_email='+encodeURIComponent(ld('em',''));a.target='_blank';a.rel='noopener';a.className='buy';a.textContent='⭐ '+t('buy')+' · '+PRICE;return a}
+function buyBtns(){
+  const mail=encodeURIComponent(ld('em',''));
+  const mk1=(url,txt)=>{const a=document.createElement('a');a.href=url+(url.includes('?')?'&':'?')+'prefilled_email='+mail;a.target='_blank';a.rel='noopener';a.className='buy';a.textContent=txt;return a};
+  const r=[mk1(PAY,'⭐ '+t('buy')+' · '+PRICE)];
+  if(PAYY){const y=mk1(PAYY,'🏆 '+t('buyy')+' · '+PRICEY);y.style.background='transparent';y.style.color='var(--ac)';y.style.border='2px solid var(--ac)';r.push(y);const n=mk('div',t('savey'));n.style.cssText='font-size:13px;color:var(--mut);text-align:center;margin-top:6px';r.push(n)}
+  return r}
 function tab(w){$('vcarta').style.display=w==='c'?'block':'none';$('vtrad').style.display=w==='t'?'block':'none';$('tc').classList.toggle('on',w==='c');$('tt').classList.toggle('on',w==='t')}
 $('tc').onclick=()=>tab('c');$('tt').onclick=()=>tab('t');
 function popLang(){
