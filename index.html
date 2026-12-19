@@ -245,11 +245,21 @@ function pick(e){
 $('f').addEventListener('change',pick);$('fc').addEventListener('change',pick);
 $('rm').onclick=()=>{blob=null;$('pv').style.display='none';$('rm').style.display='none';$('err').textContent=''};
 async function shrink(b){
-  const url=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(b)});
-  const im=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error('Image format not supported (use JPEG/PNG)'));i.src=url});
-  const s=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight));
-  const c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);
-  c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+  let src=null,w=0,h=0;
+  try{src=await createImageBitmap(b);w=src.width;h=src.height}catch(e){src=null}
+  if(!src){
+    const load=u=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error('Image format not supported (use JPEG/PNG)'));i.src=u});
+    const ou=URL.createObjectURL(b);
+    try{src=await load(ou)}catch(e){
+      const du=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(b)});
+      src=await load(du.replace(/^data:[^;,]*/,'data:image/jpeg'));
+    }finally{URL.revokeObjectURL(ou)}
+    w=src.naturalWidth;h=src.naturalHeight;
+  }
+  if(!w||!h)throw new Error('Image format not supported (use JPEG/PNG)');
+  const s=Math.min(1,1600/Math.max(w,h));
+  const c=document.createElement('canvas');c.width=Math.round(w*s);c.height=Math.round(h*s);
+  c.getContext('2d').drawImage(src,0,0,c.width,c.height);
   const out=await new Promise(r=>c.toBlob(r,'image/jpeg',0.85));
   if(!out)throw new Error('Could not convert image');return out;
 }
