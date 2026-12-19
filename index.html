@@ -14,7 +14,8 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Hiragino Sans",sans-serif}
 main{max-width:640px;margin:0 auto;padding:20px 16px 40px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.top .lbtn{flex:none;max-width:52%}
 h1{font-size:17px;margin:0;line-height:1.25}
 select{max-width:46%;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:6px;font:inherit;font-size:14px}
 .sub{color:var(--mut);margin:6px 0 16px;font-size:14px}
@@ -55,13 +56,42 @@ a{color:var(--ac)}
 .pickrow label.pick{padding:20px 6px;border-style:solid;background:var(--bg)}
 #pks{color:var(--mut);font-size:13px;margin-top:10px}
 input[type=email],input[type=password]{width:100%;border:1px solid var(--bd);border-radius:10px;padding:11px;background:transparent;color:var(--tx);font:inherit;margin-bottom:8px}
+
+.lbtn{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:6px 26px 6px 10px;font:inherit;font-size:14px;font-weight:400;max-width:46%;width:auto;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;position:relative;text-align:left}
+.lbtn::after{content:'▾';position:absolute;right:9px;top:50%;transform:translateY(-50%);color:var(--mut)}
+.langrow .lbtn{flex:1 1 0;min-width:0;width:0;max-width:none;padding:10px 22px 10px 8px}
+.langrow select{display:none}
+#lp{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-start;justify-content:center;z-index:50;padding:5vh 12px}
+#lpp{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:16px;width:100%;max-width:480px;max-height:88vh;display:flex;flex-direction:column;overflow:hidden}
+#lps{margin:12px;width:calc(100% - 24px);padding:12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit}
+#lpl{overflow:auto;padding:0 6px 10px}
+.lpi{display:flex;align-items:center;gap:10px;width:100%;margin:0;padding:10px 12px;background:transparent;color:var(--tx);border:0;border-radius:8px;text-align:left;font-weight:500}
+.lpi small{margin-left:auto;font-size:12px}
+.lpi.on{background:var(--warn)}
+.lpi:hover{background:var(--bg)}
+#aw{display:block}
+#hero{background:#14284B;color:#fff;border-radius:18px;padding:24px;margin-bottom:14px;position:relative;overflow:hidden}
+#hero:before{content:"";position:absolute;right:-90px;top:-90px;width:240px;height:240px;border-radius:50%;background:rgba(200,16,46,.3)}
+#hero>*{position:relative}
+#hero .seal{width:64px;height:64px;border-radius:18px;background:#C8102E;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:700;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+#hero h2{font-size:24px;line-height:1.25;margin:16px 0 8px;font-weight:800}
+#hero p{margin:0 0 14px;color:#C9D4E8;font-size:15px}
+#hero .feats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#hero .feats div{background:rgba(255,255,255,.1);border-radius:14px;padding:12px}
+#hero .feats b{display:block;font-size:14px}
+#hero .feats span{display:block;font-size:12px;color:#C9D4E8;margin-top:3px;line-height:1.35}
+#hero .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+#hero .chips i{font-style:normal;font-size:12px;font-weight:600;padding:5px 11px;border-radius:99px;background:rgba(255,255,255,.12)}
+@media(min-width:900px){body.out main{max-width:1060px}body.out #aw{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:center}body.out #hero{margin:0;padding:44px 40px}body.out #hero h2{font-size:34px}body.out #hero p{font-size:17px}}
+@media(max-width:899px){#hero .chips{display:none}#hero h2{font-size:21px}}
 </style>
 </head>
 <body>
 <main>
 <div class="top"><h1 id="nm"></h1>
-<select id="lang" aria-label="Language"></select></div>
-<div id="auth" class="card"><h3 id="at"></h3><input id="em" type="email" autocomplete="email"><input id="pw" type="password" autocomplete="current-password"><button id="li"></button><button id="su" class="s"></button><div id="aerr" class="err"></div></div>
+<select id="lang" aria-label="Language" hidden></select><button type="button" id="lang_b" class="lbtn" aria-label="Language"></button></div>
+<div id="aw"><div id="hero"><div class="seal">文</div><h2 id="h_t"></h2><p id="h_p"></p><div class="feats"><div><b id="h_f1"></b><span id="h_d1"></span></div><div><b id="h_f2"></b><span id="h_d2"></span></div></div><div class="chips" id="h_c"></div></div>
+<div id="auth" class="card"><h3 id="at"></h3><input id="em" type="email" autocomplete="email"><input id="pw" type="password" autocomplete="current-password"><button id="li"></button><button id="su" class="s"></button><div id="aerr" class="err"></div></div></div>
 <div id="app" style="display:none">
 <div class="tabs"><button id="tc" class="tab on"></button><button id="tt" class="tab"></button></div>
 <div id="vcarta">
@@ -85,7 +115,7 @@ input[type=email],input[type=password]{width:100%;border:1px solid var(--bd);bor
 </div>
 <div id="vtrad" style="display:none">
 <div class="card">
-<div class="langrow"><select id="from"></select><button id="swap" class="s" aria-label="swap">⇄</button><select id="to"></select></div>
+<div class="langrow"><select id="from" hidden></select><button type="button" id="from_b" class="lbtn" aria-label="From"></button><button id="swap" class="s" aria-label="swap">⇄</button><select id="to" hidden></select><button type="button" id="to_b" class="lbtn" aria-label="To"></button></div>
 <textarea id="tt_in"></textarea>
 <button id="paste" class="s"></button>
 <button id="mic" aria-label="mic"></button>
@@ -103,10 +133,175 @@ input[type=email],input[type=password]{width:100%;border:1px solid var(--bd);bor
 <button id="lo" class="s"></button>
 </div>
 </main>
+<div id="lp"><div id="lpp"><input id="lps" type="search" autocomplete="off" autocapitalize="off" spellcheck="false"><div id="lpl"></div></div></div>
 <script>
 const $=id=>document.getElementById(id);
-const LN={pt:'Português',en:'English',es:'Español',zh:'中文',vi:'Tiếng Việt',tl:'Filipino',ko:'한국어',id:'Bahasa Indonesia',ja:'日本語','zh-TW':'繁體中文',ne:'नेपाली',th:'ไทย',hi:'हिन्दी',bn:'বাংলা',my:'မြန်မာ',fr:'Français',de:'Deutsch',it:'Italiano',ru:'Русский',ar:'العربية',tr:'Türkçe',pl:'Polski',km:'ខ្មែរ',si:'සිංහල',ur:'اردو',fa:'فارسی',uk:'Українська'};
-const ENN={pt:'Brazilian Portuguese',en:'English',es:'Spanish',zh:'Simplified Chinese',vi:'Vietnamese',tl:'Filipino (Tagalog)',ko:'Korean',id:'Indonesian',ja:'Japanese','zh-TW':'Traditional Chinese',ne:'Nepali',th:'Thai',hi:'Hindi',bn:'Bengali',my:'Burmese',fr:'French',de:'German',it:'Italian',ru:'Russian',ar:'Arabic',tr:'Turkish',pl:'Polish',km:'Khmer',si:'Sinhala',ur:'Urdu',fa:'Persian',uk:'Ukrainian'};
+const DATA=`pt|Português|Brazilian Portuguese|🇧🇷|pt-BR
+en|English|English|🇺🇸|en-US
+ja|日本語|Japanese|🇯🇵|ja-JP
+zh|中文|Simplified Chinese|🇨🇳|zh-CN
+vi|Tiếng Việt|Vietnamese|🇻🇳|vi-VN
+tl|Filipino|Filipino (Tagalog)|🇵🇭|fil-PH
+es|Español|Spanish|🇪🇸|es-ES
+ko|한국어|Korean|🇰🇷|ko-KR
+id|Bahasa Indonesia|Indonesian|🇮🇩|id-ID
+zh-TW|繁體中文|Traditional Chinese|🇹🇼|zh-TW
+ne|नेपाली|Nepali|🇳🇵|ne-NP
+th|ไทย|Thai|🇹🇭|th-TH
+hi|हिन्दी|Hindi|🇮🇳|hi-IN
+bn|বাংলা|Bengali|🇧🇩|bn-BD
+my|မြန်မာ|Burmese|🇲🇲|my-MM
+fr|Français|French|🇫🇷|fr-FR
+de|Deutsch|German|🇩🇪|de-DE
+it|Italiano|Italian|🇮🇹|it-IT
+ru|Русский|Russian|🇷🇺|ru-RU
+ar|العربية|Arabic|🇸🇦|ar-SA
+tr|Türkçe|Turkish|🇹🇷|tr-TR
+pl|Polski|Polish|🇵🇱|pl-PL
+km|ខ្មែរ|Khmer|🇰🇭|km-KH
+si|සිංහල|Sinhala|🇱🇰|si-LK
+ur|اردو|Urdu|🇵🇰|ur-PK
+fa|فارسی|Persian|🇮🇷|fa-IR
+uk|Українська|Ukrainian|🇺🇦|uk-UA
+pt-PT|Português (Portugal)|European Portuguese|🇵🇹|pt-PT
+es-MX|Español (México)|Mexican Spanish|🇲🇽|es-MX
+en-GB|English (UK)|British English|🇬🇧|en-GB
+fr-CA|Français (Canada)|Canadian French|🇨🇦|fr-CA
+yue|粵語|Cantonese|🇭🇰|yue-Hant-HK
+af|Afrikaans|Afrikaans|🇿🇦|af-ZA
+sq|Shqip|Albanian|🇦🇱|sq-AL
+am|አማርኛ|Amharic|🇪🇹|am-ET
+hy|Հայերեն|Armenian|🇦🇲|hy-AM
+az|Azərbaycan|Azerbaijani|🇦🇿|az-AZ
+eu|Euskara|Basque|🇪🇸|eu-ES
+be|Беларуская|Belarusian|🇧🇾|
+bs|Bosanski|Bosnian|🇧🇦|
+bg|Български|Bulgarian|🇧🇬|bg-BG
+ca|Català|Catalan|🇪🇸|ca-ES
+ceb|Cebuano|Cebuano|🇵🇭|
+ny|Chichewa|Chichewa|🇲🇼|
+co|Corsu|Corsican|🇫🇷|
+hr|Hrvatski|Croatian|🇭🇷|hr-HR
+cs|Čeština|Czech|🇨🇿|cs-CZ
+da|Dansk|Danish|🇩🇰|da-DK
+nl|Nederlands|Dutch|🇳🇱|nl-NL
+eo|Esperanto|Esperanto|🌐|
+et|Eesti|Estonian|🇪🇪|et-EE
+fi|Suomi|Finnish|🇫🇮|fi-FI
+fy|Frysk|Frisian|🇳🇱|
+gl|Galego|Galician|🇪🇸|gl-ES
+ka|ქართული|Georgian|🇬🇪|ka-GE
+el|Ελληνικά|Greek|🇬🇷|el-GR
+gu|ગુજરાતી|Gujarati|🇮🇳|gu-IN
+ht|Kreyòl ayisyen|Haitian Creole|🇭🇹|
+ha|Hausa|Hausa|🇳🇬|
+haw|ʻŌlelo Hawaiʻi|Hawaiian|🇺🇸|
+he|עברית|Hebrew|🇮🇱|he-IL
+hmn|Hmoob|Hmong|🇱🇦|
+hu|Magyar|Hungarian|🇭🇺|hu-HU
+is|Íslenska|Icelandic|🇮🇸|is-IS
+ig|Igbo|Igbo|🇳🇬|
+ga|Gaeilge|Irish|🇮🇪|
+jv|Basa Jawa|Javanese|🇮🇩|jv-ID
+kn|ಕನ್ನಡ|Kannada|🇮🇳|kn-IN
+kk|Қазақша|Kazakh|🇰🇿|kk-KZ
+rw|Kinyarwanda|Kinyarwanda|🇷🇼|
+ku|Kurdî|Kurdish (Kurmanji)|🇮🇶|
+ckb|کوردی|Central Kurdish (Sorani)|🇮🇶|
+ky|Кыргызча|Kyrgyz|🇰🇬|
+lo|ລາວ|Lao|🇱🇦|lo-LA
+la|Latina|Latin|🇻🇦|
+lv|Latviešu|Latvian|🇱🇻|lv-LV
+lt|Lietuvių|Lithuanian|🇱🇹|lt-LT
+lb|Lëtzebuergesch|Luxembourgish|🇱🇺|
+mk|Македонски|Macedonian|🇲🇰|mk-MK
+mg|Malagasy|Malagasy|🇲🇬|
+ms|Bahasa Melayu|Malay|🇲🇾|ms-MY
+ml|മലയാളം|Malayalam|🇮🇳|ml-IN
+mt|Malti|Maltese|🇲🇹|
+mi|Te Reo Māori|Maori|🇳🇿|
+mr|मराठी|Marathi|🇮🇳|mr-IN
+mn|Монгол|Mongolian|🇲🇳|mn-MN
+no|Norsk|Norwegian|🇳🇴|nb-NO
+or|ଓଡ଼ିଆ|Odia|🇮🇳|
+ps|پښتو|Pashto|🇦🇫|
+pa|ਪੰਜਾਬੀ|Punjabi|🇮🇳|pa-IN
+ro|Română|Romanian|🇷🇴|ro-RO
+sm|Gagana Samoa|Samoan|🇼🇸|
+gd|Gàidhlig|Scottish Gaelic|🇬🇧|
+sr|Српски|Serbian|🇷🇸|sr-RS
+st|Sesotho|Sesotho|🇱🇸|
+sn|chiShona|Shona|🇿🇼|
+sd|سنڌي|Sindhi|🇵🇰|
+sk|Slovenčina|Slovak|🇸🇰|sk-SK
+sl|Slovenščina|Slovenian|🇸🇮|sl-SI
+so|Soomaali|Somali|🇸🇴|
+su|Basa Sunda|Sundanese|🇮🇩|su-ID
+sw|Kiswahili|Swahili|🇰🇪|sw-KE
+sv|Svenska|Swedish|🇸🇪|sv-SE
+tg|Тоҷикӣ|Tajik|🇹🇯|
+ta|தமிழ்|Tamil|🇮🇳|ta-IN
+tt|Татарча|Tatar|🇷🇺|
+te|తెలుగు|Telugu|🇮🇳|te-IN
+tk|Türkmençe|Turkmen|🇹🇲|
+ug|ئۇيغۇرچە|Uyghur|🇨🇳|
+uz|Oʻzbekcha|Uzbek|🇺🇿|uz-UZ
+cy|Cymraeg|Welsh|🇬🇧|
+xh|isiXhosa|Xhosa|🇿🇦|
+yi|ייִדיש|Yiddish|🇮🇱|
+yo|Yorùbá|Yoruba|🇳🇬|
+zu|isiZulu|Zulu|🇿🇦|zu-ZA
+ak|Twi|Twi (Akan)|🇬🇭|
+as|অসমীয়া|Assamese|🇮🇳|
+ay|Aymara|Aymara|🇧🇴|
+bm|Bamanankan|Bambara|🇲🇱|
+bho|भोजपुरी|Bhojpuri|🇮🇳|
+dv|ދިވެހި|Dhivehi|🇲🇻|
+doi|डोगरी|Dogri|🇮🇳|
+ee|Eʋegbe|Ewe|🇬🇭|
+gn|Avañe'ẽ|Guarani|🇵🇾|
+ilo|Ilokano|Ilocano|🇵🇭|
+kri|Krio|Krio|🇸🇱|
+lg|Luganda|Luganda|🇺🇬|
+ln|Lingála|Lingala|🇨🇩|
+mai|मैथिली|Maithili|🇮🇳|
+mni|ꯃꯦꯇꯦꯏꯂꯣꯟ|Meiteilon (Manipuri)|🇮🇳|
+lus|Mizo ṭawng|Mizo|🇮🇳|
+om|Afaan Oromoo|Oromo|🇪🇹|
+qu|Runasimi|Quechua|🇵🇪|
+sa|संस्कृतम्|Sanskrit|🇮🇳|
+nso|Sepedi|Sepedi|🇿🇦|
+ti|ትግርኛ|Tigrinya|🇪🇷|
+ts|Xitsonga|Tsonga|🇿🇦|
+ks|کٲشُر|Kashmiri|🇮🇳|
+kok|कोंकणी|Konkani|🇮🇳|
+tn|Setswana|Setswana|🇧🇼|
+wo|Wolof|Wolof|🇸🇳|
+rn|Ikirundi|Kirundi|🇧🇮|
+mfe|Kreol Morisien|Mauritian Creole|🇲🇺|
+tpi|Tok Pisin|Tok Pisin|🇵🇬|
+fj|Vosa Vakaviti|Fijian|🇫🇯|
+to|Lea faka-Tonga|Tongan|🇹🇴|
+ty|Reo Tahiti|Tahitian|🇵🇫|
+fo|Føroyskt|Faroese|🇫🇴|
+br|Brezhoneg|Breton|🇫🇷|
+oc|Occitan|Occitan|🇫🇷|
+sc|Sardu|Sardinian|🇮🇹|
+gv|Gaelg|Manx|🇮🇲|
+rm|Rumantsch|Romansh|🇨🇭|
+tet|Tetun|Tetum|🇹🇱|
+dz|རྫོང་ཁ|Dzongkha|🇧🇹|
+bo|བོད་སྐད|Tibetan|🇨🇳|
+ba|Башҡортса|Bashkir|🇷🇺|
+cv|Чӑвашла|Chuvash|🇷🇺|
+ce|Нохчийн|Chechen|🇷🇺|
+ab|Аҧсуа|Abkhaz|🇬🇪|
+ve|Tshivenda|Venda|🇿🇦|
+ss|siSwati|Swati|🇸🇿|
+nr|isiNdebele|Southern Ndebele|🇿🇦|
+rup|Armãneashti|Aromanian|🇬🇷|`;
+const LN={},ENN={},FL={},BCP={};
+DATA.split('\n').forEach(l=>{const a=l.split('|');LN[a[0]]=a[1];ENN[a[0]]=a[2];FL[a[0]]=a[3];if(a[4])BCP[a[0]]=a[4]});
 const L={
 pt:{sub:'Tire uma foto da carta em japonês e receba a explicação: o que é, o que fazer e até quando.',pk:'📷 Foto ou imagem da carta',pks:'prefeitura, conta, contrato, imposto',ph:'Ou cole aqui o texto em japonês (opcional)',go:'Explicar a carta',busy:'Lendo a carta...',ok:'Imagem carregada. Toque em "Explicar a carta".',need:'Envie uma foto ou cole o texto.',fr:'Cartas grátis neste mês: ',lim:'Você usou as 3 cartas grátis do mês. O plano Premium (ilimitado) ainda não está ativo neste protótipo.',dl:'Prazo',am:'Valor',todo:'O que fazer',warn:'Atenção',tr:'Tradução',dls:'⏰ Próximos prazos',hist:'🗂 Histórico',cal:'Adicionar ao calendário',del:'Apagar',days:'dias',late:'vencido',dis:'Protótipo. A explicação é gerada por IA e pode ter erros: confirme valores e prazos com o remetente.'},
 en:{sub:'Take a photo of your Japanese letter and get an explanation: what it is, what to do and by when.',pk:'📷 Photo or image of the letter',pks:'city hall, bill, contract, tax',ph:'Or paste the Japanese text here (optional)',go:'Explain the letter',busy:'Reading the letter...',ok:'Image loaded. Tap "Explain the letter".',need:'Upload a photo or paste the text.',fr:'Free letters this month: ',lim:'You used your 3 free letters this month. Premium (unlimited) is not active in this prototype yet.',dl:'Deadline',am:'Amount',todo:'What to do',warn:'Watch out',tr:'Translation',dls:'⏰ Upcoming deadlines',hist:'🗂 History',cal:'Add to calendar',del:'Delete',days:'days',late:'overdue',dis:'Prototype. The explanation is AI-generated and may contain errors: confirm amounts and deadlines with the sender.'},
@@ -185,7 +380,7 @@ function ui(){
   $('from').options[0].textContent='🌐 '+t('auto');
   $('tfree').textContent=lim()===PASS_LIMIT?t('tunl'):t('trest').replace('{n}',TREM).replace('{t}',TFREE);
   const tp=$('tpass');tp.textContent='';if(lim()!==PASS_LIMIT&&PAY){buyBtns().forEach(x=>tp.appendChild(x))}
-  drawDl();drawHist();
+  drawDl();drawHist();refreshBtns();heroUI();
 }
 function card(d,box){
   const c=mk('div',null,'card');
@@ -302,7 +497,7 @@ async function loadAll(){
   }catch(e){}
   ui();
 }
-function gate(){const on=!!S;$('auth').style.display=on?'none':'block';$('app').style.display=on?'block':'none';if(on)loadAll();else ui()}
+function gate(){const on=!!S;document.body.classList.toggle('out',!on);$('hero').style.display=on?'none':'block';$('auth').style.display=on?'none':'block';$('app').style.display=on?'block':'none';if(on)loadAll();else ui()}
 $('li').onclick=()=>auth('in');$('su').onclick=()=>auth('up');$('lo').onclick=out;
 $('go').addEventListener('click',async()=>{
   const err=$('err');err.style.color='var(--ac)';err.textContent='';
@@ -310,7 +505,8 @@ $('go').addEventListener('click',async()=>{
   if(!blob&&!txt){err.textContent=t('need');return}
   const btn=$('go');btn.disabled=true;btn.textContent=t('busy');
   try{
-    const body={lang,text:txt||undefined};
+    const OLDL=['pt','en','es','zh','vi','tl','ko','id','ja','zh-TW','ne','th','hi','bn','my','fr','de','it','ru','ar','tr','pl','km','si','ur','fa','uk'];
+    const body={lang:OLDL.includes(lang)?lang:'en',langName:ENN[lang],text:txt||undefined};
     if(blob){body.image=await b64(await shrink(blob));body.media_type='image/jpeg'}
     const r=await api('/functions/v1/quick-function',{method:'POST',body:JSON.stringify(body)});
     let d={};try{d=await r.json()}catch(e){}
@@ -322,7 +518,6 @@ $('go').addEventListener('click',async()=>{
   finally{btn.disabled=false;btn.textContent=t('go')}
 });
 
-const BCP={pt:'pt-BR',en:'en-US',es:'es-ES',ja:'ja-JP',zh:'zh-CN','zh-TW':'zh-TW',ko:'ko-KR',vi:'vi-VN',tl:'fil-PH',id:'id-ID',ne:'ne-NP',th:'th-TH',hi:'hi-IN',bn:'bn-BD',my:'my-MM',fr:'fr-FR',de:'de-DE',it:'it-IT',ru:'ru-RU',ar:'ar-SA',tr:'tr-TR',pl:'pl-PL',km:'km-KH',si:'si-LK',ur:'ur-PK',fa:'fa-IR',uk:'uk-UA'};
 function buyBtns(){
   const mail=encodeURIComponent(ld('em',''));
   const mk1=(url,txt)=>{const a=document.createElement('a');a.href=url+(url.includes('?')?'&':'?')+'prefilled_email='+mail;a.target='_blank';a.rel='noopener';a.className='buy';a.textContent=txt;return a};
@@ -336,7 +531,7 @@ function popLang(){
   const a0=document.createElement('option');a0.value='auto';a0.textContent='🌐';f.appendChild(a0);
   Object.keys(LN).forEach(k=>{[f,o].forEach(sl=>{const op=document.createElement('option');op.value=k;op.textContent=(FL[k]||'🌐')+' '+LN[k];sl.appendChild(op)})});
 }
-$('swap').onclick=()=>{const f=$('from').value,o=$('to').value;if(f==='auto'){$('from').value=o;$('to').value=lang===o?'ja':lang}else{$('from').value=o;$('to').value=f}};
+$('swap').onclick=()=>{const f=$('from').value,o=$('to').value;if(f==='auto'){$('from').value=o;$('to').value=lang===o?'ja':lang}else{$('from').value=o;$('to').value=f}refreshBtns()};
 let tblob=null;
 async function tpick(e){const inp=e.target,f=inp.files[0];if(!f)return;const ty=f.type;let buf;try{buf=await f.arrayBuffer()}catch(x){buf=null}inp.value='';if(!buf||!buf.byteLength){$('terr').style.color='var(--ac)';$('terr').textContent=t('tfail');return}tblob=new Blob([buf],{type:ty||'image/jpeg'});$('terr').style.color='var(--mut)';$('terr').textContent='⏳';
   try{tblob=await shrink(tblob);$('terr').textContent=t('ok')}catch(x){$('terr').style.color='var(--ac)';$('terr').textContent='Foto '+(ty||'?')+' '+Math.round(buf.byteLength/1024)+' KB: '+String(x.message||x).slice(0,120);tblob=null;return}
@@ -350,7 +545,8 @@ if(!SR)$('mic').style.display='none';
 $('mic').onclick=()=>{
   if(listening&&rec){rec.stop();return}
   const er=$('terr');er.textContent='';
-  rec=new SR();const f=$('from').value;rec.lang=BCP[f==='auto'?lang:f]||'en-US';
+  const bc=BCP[$('from').value==='auto'?lang:$('from').value];if(!bc){er.style.color='var(--ac)';er.textContent=t('micfail');return}
+  rec=new SR();const f=$('from').value;rec.lang=bc;
   rec.interimResults=true;rec.continuous=false;
   const base=$('tt_in').value;
   rec.onstart=()=>{listening=true;$('mic').classList.add('on')};
@@ -384,14 +580,51 @@ $('tgo').onclick=async()=>{
     const big=mk('p',d.traducao);big.style.cssText='font-size:19px;margin:0;white-space:pre-wrap';c.appendChild(big);
     if(d.leitura){c.appendChild(mk('h2',t('yomi')));c.appendChild(mk('p',d.leitura)).style.margin='0'}
     const cb=mk('button',t('copy'),'s');cb.onclick=()=>{try{navigator.clipboard.writeText(d.traducao)}catch(e){}};c.appendChild(cb);
-    if(window.speechSynthesis){const sb=mk('button',t('listen'),'s');sb.onclick=()=>{const u=new SpeechSynthesisUtterance(d.traducao);u.lang=BCP[to]||'en-US';speechSynthesis.cancel();speechSynthesis.speak(u)};c.appendChild(sb)}
+    if(window.speechSynthesis&&BCP[to]){const sb=mk('button',t('listen'),'s');sb.onclick=()=>{const u=new SpeechSynthesisUtterance(d.traducao);u.lang=BCP[to]||'en-US';speechSynthesis.cancel();speechSynthesis.speak(u)};c.appendChild(sb)}
     $('tout').appendChild(c);
     tblob=null;TREM=Math.max(0,tlim()===TPASS?TPASS:(d.restantes!=null?d.restantes:0));ui();
   }catch(e){console.error(e);er.textContent=t('tfail')+' ['+String((e&&e.message)||'').slice(0,60)+']'}
   finally{b.disabled=false;b.textContent=t('tgo')}
 };
+
+const LH={
+pt:{t:'Entenda qualquer carta do Japão. Traduza qualquer idioma.',p:'Tire uma foto e receba a explicação no seu idioma, ou traduza texto, voz e foto.',f1:'Explica cartas',d1:'O que é, o que fazer e até quando',f2:'Traduz tudo',d2:'Texto, voz e foto em {n}+ idiomas',s:'Pesquisar idioma'},
+en:{t:'Understand any letter from Japan. Translate any language.',p:'Take a photo and get the explanation in your language, or translate text, voice and photos.',f1:'Explains letters',d1:'What it is, what to do and by when',f2:'Translates everything',d2:'Text, voice and photo in {n}+ languages',s:'Search language'},
+es:{t:'Entiende cualquier carta de Japón. Traduce cualquier idioma.',p:'Toma una foto y recibe la explicación en tu idioma, o traduce texto, voz y fotos.',f1:'Explica cartas',d1:'Qué es, qué hacer y para cuándo',f2:'Traduce todo',d2:'Texto, voz y foto en más de {n} idiomas',s:'Buscar idioma'},
+ja:{t:'日本からの手紙がわかる。どんな言語も翻訳。',p:'写真を撮るだけで、あなたの言語で説明。テキスト・音声・写真の翻訳もできます。',f1:'手紙を説明',d1:'内容・やること・期限',f2:'何でも翻訳',d2:'テキスト・音声・写真 {n}以上の言語',s:'言語を検索'}
+};
+const lh=k=>((LH[lang]&&LH[lang][k])||LH.en[k]).replace('{n}',Math.floor(Object.keys(LN).length/10)*10);
+let DNm=null;
+function locName(k){try{DNm=DNm&&DNm.l===lang?DNm:{l:lang,d:new Intl.DisplayNames([lang],{type:'language'})};const r=DNm.d.of(k);return r&&r!==k?r:ENN[k]}catch(e){return ENN[k]}}
+const nrm=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function refreshBtns(){
+  [['lang','lang_b'],['from','from_b'],['to','to_b']].forEach(([i,b])=>{const v=$(i).value,bt=$(b);if(!bt)return;
+    bt.textContent=v==='auto'?'🌐 '+(t('auto')||'Auto'):(FL[v]||'🌐')+' '+(LN[v]||v)});
+}
+function openPicker(id,withAuto){
+  const sl=$(id),ov=$('lp'),inp=$('lps'),ls=$('lpl');
+  const items=(withAuto?['auto']:[]).concat(Object.keys(LN));
+  const names={};items.forEach(k=>{names[k]=k==='auto'?'':locName(k)});
+  inp.placeholder='🔎 '+lh('s');
+  const close=()=>{ov.style.display='none';inp.value='';document.removeEventListener('keydown',esc)};
+  const esc=e=>{if(e.key==='Escape')close()};
+  const draw=()=>{const q=nrm(inp.value.trim());ls.textContent='';
+    items.forEach(k=>{const nat=k==='auto'?(t('auto')||'Auto'):LN[k],loc=names[k];
+      if(q&&!(nrm(nat).includes(q)||nrm(loc).includes(q)||nrm(ENN[k]).includes(q)||k.toLowerCase()===q))return;
+      const b=mk('button',null,'lpi');b.type='button';
+      b.appendChild(mk('span',k==='auto'?'🌐':(FL[k]||'🌐')));b.appendChild(mk('span',nat));
+      if(loc&&nrm(loc)!==nrm(nat))b.appendChild(mk('small',loc));
+      if(sl.value===k)b.className+=' on';
+      b.onclick=()=>{sl.value=k;close();sl.dispatchEvent(new Event('change'));refreshBtns()};
+      ls.appendChild(b)});
+    if(!ls.children.length)ls.appendChild(mk('p','—'))};
+  inp.oninput=draw;ov.onclick=e=>{if(e.target===ov)close()};document.addEventListener('keydown',esc);
+  draw();ov.style.display='flex';setTimeout(()=>{try{inp.focus()}catch(e){}},50);
+}
+$('lang_b').onclick=()=>openPicker('lang',false);$('from_b').onclick=()=>openPicker('from',true);$('to_b').onclick=()=>openPicker('to',false);
+function heroUI(){$('h_t').textContent=lh('t');$('h_p').textContent=lh('p');$('h_f1').textContent=lh('f1');$('h_d1').textContent=lh('d1');$('h_f2').textContent=lh('f2');$('h_d2').textContent=lh('d2');
+  const c=$('h_c');c.textContent='';['pt','en','ja','vi','zh','tl','es'].forEach(k=>c.appendChild(mk('i',LN[k])));c.appendChild(mk('i','+'+(Object.keys(LN).length-7)))}
 const sel=$('lang');
-const FL={pt:'🇧🇷',en:'🇺🇸',es:'🇪🇸',ja:'🇯🇵',zh:'🇨🇳','zh-TW':'🇹🇼',ko:'🇰🇷',vi:'🇻🇳',tl:'🇵🇭',id:'🇮🇩',ne:'🇳🇵',th:'🇹🇭',hi:'🇮🇳',bn:'🇧🇩',my:'🇲🇲',fr:'🇫🇷',de:'🇩🇪',it:'🇮🇹',ru:'🇷🇺',ar:'🇸🇦',tr:'🇹🇷',pl:'🇵🇱',km:'🇰🇭',si:'🇱🇰',ur:'🇵🇰',fa:'🇮🇷',uk:'🇺🇦'};
 Object.keys(LN).forEach(k=>{const o=mk('option',(FL[k]||'🌐')+' '+LN[k]);o.value=k;sel.appendChild(o)});
 H=[];
 lang=ld('l',null)||(()=>{const n=(navigator.language||'pt').slice(0,2);return LN[n]?n:'pt'})();
