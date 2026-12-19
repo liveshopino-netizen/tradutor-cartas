@@ -505,8 +505,7 @@ $('go').addEventListener('click',async()=>{
   if(!blob&&!txt){err.textContent=t('need');return}
   const btn=$('go');btn.disabled=true;btn.textContent=t('busy');
   try{
-    const OLDL=['pt','en','es','zh','vi','tl','ko','id','ja','zh-TW','ne','th','hi','bn','my','fr','de','it','ru','ar','tr','pl','km','si','ur','fa','uk'];
-    const body={lang:OLDL.includes(lang)?lang:'en',langName:ENN[lang],text:txt||undefined};
+    const body={lang,langName:ENN[lang],text:txt||undefined};
     if(blob){body.image=await b64(await shrink(blob));body.media_type='image/jpeg'}
     const r=await api('/functions/v1/quick-function',{method:'POST',body:JSON.stringify(body)});
     let d={};try{d=await r.json()}catch(e){}
