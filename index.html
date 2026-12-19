@@ -43,9 +43,9 @@ a{color:var(--ac)}
 .tabs{display:flex;gap:8px;margin-bottom:14px}
 .tab{margin:0;background:var(--card);color:var(--tx);border:1px solid var(--bd)}
 .tab.on{background:var(--ac);color:#fff;border-color:var(--ac)}
-.langrow{display:flex;gap:8px;align-items:center}
-.langrow select{flex:1;max-width:none;padding:10px}
-#swap{width:44px;margin:0;padding:8px;flex:none}
+.langrow{display:flex;gap:8px;align-items:center;min-width:0}
+.langrow select{flex:1 1 0;min-width:0;width:0;max-width:none;padding:10px 4px;font-size:14px;text-overflow:ellipsis}
+#swap{width:44px;min-width:44px;margin:0;padding:8px;flex:none}
 #mic{width:60px;height:60px;border-radius:50%;padding:0;margin:14px auto 0;display:block;font-size:26px}
 #mic.on{animation:pulse 1s infinite}
 @keyframes pulse{50%{opacity:.45}}
@@ -147,6 +147,10 @@ Object.assign(L.pt,{buyy:'Passe anual (365 dias)',savey:'Economize ¥1.960 por a
 Object.assign(L.en,{buyy:'Annual pass (365 days)',savey:'Save ¥1,960 a year compared with monthly'});
 Object.assign(L.es,{buyy:'Pase anual (365 días)',savey:'Ahorra ¥1.960 al año frente al mensual'});
 Object.assign(L.ja,{buyy:'年間パス（365日）',savey:'月払いより年間で¥1,960お得'});
+Object.assign(L.pt,{tfail:'Não foi possível traduzir agora. Tente de novo.'});
+Object.assign(L.en,{tfail:'Could not translate right now. Try again.'});
+Object.assign(L.es,{tfail:'No se pudo traducir ahora. Inténtalo de nuevo.'});
+Object.assign(L.ja,{tfail:'今は翻訳できませんでした。もう一度お試しください。'});
 Object.assign(L.pt,{tabc:'📮 Carta',tabt:'🌐 Tradutor',paste:'Colar',mic:'Falar',tph:'Digite ou fale o texto',tgo:'Traduzir',auto:'Detectar idioma',trest:'Restam {n} de {t} traduções grátis neste mês',tunl:'✅ Traduções ilimitadas com o passe',tlim:'Você usou as traduções grátis deste mês. Compre um passe para continuar.',micdeny:'Permita o microfone nas configurações do navegador (ícone ao lado do endereço).',micfail:'Não foi possível usar o microfone neste aparelho.',copy:'Copiar',listen:'🔊 Ouvir',yomi:'Leitura'});
 Object.assign(L.en,{tabc:'📮 Letter',tabt:'🌐 Translator',paste:'Paste',mic:'Speak',tph:'Type or speak the text',tgo:'Translate',auto:'Detect language',trest:'{n} of {t} free translations left this month',tunl:'✅ Unlimited translations with the pass',tlim:'You used your free translations this month. Buy a pass to continue.',micdeny:'Allow the microphone in your browser settings (icon next to the address).',micfail:'The microphone cannot be used on this device.',copy:'Copy',listen:'🔊 Listen',yomi:'Reading'});
 Object.assign(L.es,{tabc:'📮 Carta',tabt:'🌐 Traductor',paste:'Pegar',mic:'Hablar',tph:'Escribe o habla el texto',tgo:'Traducir',auto:'Detectar idioma',trest:'Quedan {n} de {t} traducciones gratis este mes',tunl:'✅ Traducciones ilimitadas con el pase',tlim:'Usaste las traducciones gratis de este mes. Compra un pase para continuar.',micdeny:'Permite el micrófono en los ajustes del navegador.',micfail:'No se puede usar el micrófono en este dispositivo.',copy:'Copiar',listen:'🔊 Escuchar',yomi:'Lectura'});
@@ -352,7 +356,7 @@ $('tgo').onclick=async()=>{
     const r=await api('/functions/v1/traduzir',{method:'POST',body:JSON.stringify(body)});
     let d={};try{d=await r.json()}catch(e){}
     if(r.status===402){TREM=0;ui();er.textContent=t('tlim');return}
-    if(!r.ok||d.traducao==null){console.error(d);er.textContent=t('fail')+' ['+String(d.error||r.status).slice(0,60)+']';return}
+    if(!r.ok||d.traducao==null){console.error(d);er.textContent=t('tfail')+' ['+String(d.error||r.status).slice(0,60)+']';return}
     const c=mk('div',null,'card');
     const big=mk('p',d.traducao);big.style.cssText='font-size:19px;margin:0;white-space:pre-wrap';c.appendChild(big);
     if(d.leitura){c.appendChild(mk('h2',t('yomi')));c.appendChild(mk('p',d.leitura)).style.margin='0'}
@@ -360,7 +364,7 @@ $('tgo').onclick=async()=>{
     if(window.speechSynthesis){const sb=mk('button',t('listen'),'s');sb.onclick=()=>{const u=new SpeechSynthesisUtterance(d.traducao);u.lang=BCP[to]||'en-US';speechSynthesis.cancel();speechSynthesis.speak(u)};c.appendChild(sb)}
     $('tout').appendChild(c);
     tblob=null;TREM=Math.max(0,tlim()===TPASS?TPASS:(d.restantes!=null?d.restantes:0));ui();
-  }catch(e){console.error(e);er.textContent=t('fail')+' ['+String((e&&e.message)||'').slice(0,60)+']'}
+  }catch(e){console.error(e);er.textContent=t('tfail')+' ['+String((e&&e.message)||'').slice(0,60)+']'}
   finally{b.disabled=false;b.textContent=t('tgo')}
 };
 const sel=$('lang');
