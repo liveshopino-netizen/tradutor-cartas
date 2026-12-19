@@ -372,6 +372,14 @@ $('tgo').onclick=async()=>{
     let d={};try{d=await r.json()}catch(e){}
     if(r.status===402){TREM=0;ui();er.textContent=t('tlim');return}
     if(!r.ok||d.traducao==null){console.error(d);er.textContent=t('tfail')+' ['+String(d.error||r.status).slice(0,60)+']';return}
+    if(typeof d.traducao==='string'&&/^\s*\{\s*"traducao"/.test(d.traducao)){
+      const raw=d.traducao;let ok=false;
+      try{const j=JSON.parse(raw);if(j&&typeof j.traducao==='string'){d.traducao=j.traducao;if(j.leitura&&!d.leitura)d.leitura=j.leitura;ok=true}}catch(e){}
+      if(!ok){const un=x=>x.replace(/\\n/g,'\n').replace(/\\"/g,'"').replace(/\\\\/g,'\\');
+        const m=raw.match(/"traducao"\s*:\s*"([\s\S]*?)"\s*(?:,\s*"leitura"|\}\s*$|$)/);
+        if(m)d.traducao=un(m[1]);
+        const l=raw.match(/"leitura"\s*:\s*"([\s\S]*?)"\s*(?:\}\s*$|$)/);if(l&&!d.leitura)d.leitura=un(l[1])}
+    }
     const c=mk('div',null,'card');
     const big=mk('p',d.traducao);big.style.cssText='font-size:19px;margin:0;white-space:pre-wrap';c.appendChild(big);
     if(d.leitura){c.appendChild(mk('h2',t('yomi')));c.appendChild(mk('p',d.leitura)).style.margin='0'}
