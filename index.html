@@ -351,7 +351,7 @@ Object.assign(L.en,{tabc:'📮 Letter',tabt:'🌐 Translator',paste:'Paste',mic:
 Object.assign(L.es,{tabc:'📮 Carta',tabt:'🌐 Traductor',paste:'Pegar',mic:'Hablar',tph:'Escribe o habla el texto',tgo:'Traducir',auto:'Detectar idioma',trest:'Quedan {n} de {t} traducciones gratis este mes',tunl:'✅ Traducciones ilimitadas con el pase',tlim:'Usaste las traducciones gratis de este mes. Compra un pase para continuar.',micdeny:'Permite el micrófono en los ajustes del navegador.',micfail:'No se puede usar el micrófono en este dispositivo.',copy:'Copiar',listen:'🔊 Escuchar',yomi:'Lectura'});
 Object.assign(L.ja,{tabc:'📮 手紙',tabt:'🌐 翻訳',paste:'貼り付け',mic:'話す',tph:'文章を入力または音声入力',tgo:'翻訳する',auto:'言語を自動検出',trest:'今月の無料翻訳は残り{n}/{t}回',tunl:'✅ パスで翻訳し放題',tlim:'今月の無料翻訳を使い切りました。続けるにはパスをご購入ください。',micdeny:'ブラウザの設定でマイクを許可してください。',micfail:'この端末ではマイクを使えません。',copy:'コピー',listen:'🔊 再生',yomi:'読み方'});
 ['zh','vi','tl','ko','id'].forEach(k=>{delete L[k].lim});
-const FREE=3,PASS_LIMIT=50,PRICE='¥580',PRICEY='¥5.000',PAYY='',PAY='https://buy.stripe.com/eVqaEX5u6dIz2bB97l0oM02';
+const FREE=3,PASS_LIMIT=50,PRICE='¥580',PRICEY='¥5.000',PAYY='https://buy.stripe.com/aFaaEX4q27kb5nNcjx0oM03',PAY='https://buy.stripe.com/eVqaEX5u6dIz2bB97l0oM02';
 let ATE=null;
 function lim(){return ATE&&new Date(ATE)>new Date()?PASS_LIMIT:FREE}
 const TFREE=3,TPASS=1000;let TREM=3;
