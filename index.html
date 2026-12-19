@@ -336,7 +336,7 @@ function popLang(){
 }
 $('swap').onclick=()=>{const f=$('from').value,o=$('to').value;if(f==='auto'){$('from').value=o;$('to').value=lang===o?'ja':lang}else{$('from').value=o;$('to').value=f}};
 let tblob=null;
-function tpick(e){const f=e.target.files[0];if(!f)return;tblob=f;$('terr').style.color='var(--mut)';$('terr').textContent=t('ok');e.target.value=''}
+async function tpick(e){const inp=e.target,f=inp.files[0];if(!f)return;const ty=f.type;let buf;try{buf=await f.arrayBuffer()}catch(x){buf=null}inp.value='';if(!buf||!buf.byteLength){$('terr').style.color='var(--ac)';$('terr').textContent=t('tfail');return}tblob=new Blob([buf],{type:ty||'image/jpeg'});$('terr').style.color='var(--mut)';$('terr').textContent=t('ok')}
 $('tfc').addEventListener('change',tpick);$('tfg').addEventListener('change',tpick);
 $('paste').onclick=async()=>{try{const x=await navigator.clipboard.readText();$('tt_in').value=x}catch(e){}};
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
