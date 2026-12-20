@@ -84,6 +84,35 @@ input[type=email],input[type=password]{width:100%;border:1px solid var(--bd);bor
 #hero .chips i{font-style:normal;font-size:12px;font-weight:600;padding:5px 11px;border-radius:99px;background:rgba(255,255,255,.12)}
 @media(min-width:900px){body.out main{max-width:1060px}body.out #aw{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:center}body.out #hero{margin:0;padding:44px 40px}body.out #hero h2{font-size:34px}body.out #hero p{font-size:17px}}
 @media(max-width:899px){#hero .chips{display:none}#hero h2{font-size:21px}}
+
+/* capa B: magenta + sakura */
+#hero{background:#D6215B}
+#hero:before{background:rgba(255,255,255,.14)}
+#hero:after{content:"";position:absolute;right:64px;top:30px;width:46px;height:28px;border-radius:100% 0 100% 0;background:#FF9FBF;transform:rotate(20deg);opacity:.95;box-shadow:54px 40px 0 -3px #FFC2D6,-44px 30px 0 -6px #FFC2D6;pointer-events:none}
+#hero .seal{background:#fff;color:#D6215B;box-shadow:0 10px 24px rgba(80,0,30,.3)}
+#hero p,#hero .feats span{color:#FFE3EC}
+#hero .feats div{background:rgba(255,255,255,.18)}
+#hero .chips i{background:#fff;color:#B3144F}
+.ac{background:#FFF5F8;border:1px solid #F4C3D4;border-radius:28px;padding:22px 20px}
+.ac h3{font-size:22px;font-weight:800;margin:0 0 12px}
+.ac input[type]{display:block;width:100%;height:50px;border-radius:14px;border:2px solid #F4C3D4;background:#fff;color:#3A0B22;padding:0 16px;font:inherit;margin:10px 0 0}
+.ac input::placeholder{color:#8a6a78}
+.ac button{border-radius:999px;background:#D6215B;color:#fff;height:52px;margin-top:12px;padding:0 16px}
+.ac button.s{background:transparent;color:#B3144F;border:2px solid #D6215B;height:50px;width:100%;margin:10px 0 0;font-size:16px;padding:0}
+.ac .fg{display:flex;justify-content:flex-end;align-items:center;min-height:36px;margin-top:4px;font-weight:700;font-size:14px;color:#B3144F;text-decoration:underline}
+.ac .sub{color:#5a2a40;margin:0 0 6px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ac{background:#2A1621;border-color:#5a2a40}
+:root:not([data-theme="light"]) .ac input[type]{background:#3a2230;border-color:#6b3a50;color:#fff}
+:root:not([data-theme="light"]) .ac input::placeholder{color:#c9a0b4}
+:root:not([data-theme="light"]) .ac button.s{color:#FF9FBF;border-color:#FF5C93}
+:root:not([data-theme="light"]) .ac .fg{color:#FF9FBF}
+:root:not([data-theme="light"]) .ac .sub{color:#e6c4d3}}
+:root[data-theme="dark"] .ac{background:#2A1621;border-color:#5a2a40}
+:root[data-theme="dark"] .ac input[type]{background:#3a2230;border-color:#6b3a50;color:#fff}
+:root[data-theme="dark"] .ac input::placeholder{color:#c9a0b4}
+:root[data-theme="dark"] .ac button.s{color:#FF9FBF;border-color:#FF5C93}
+:root[data-theme="dark"] .ac .fg{color:#FF9FBF}
+:root[data-theme="dark"] .ac .sub{color:#e6c4d3}
 </style>
 </head>
 <body>
@@ -91,7 +120,9 @@ input[type=email],input[type=password]{width:100%;border:1px solid var(--bd);bor
 <div class="top"><h1 id="nm"></h1>
 <select id="lang" aria-label="Language" hidden></select><button type="button" id="lang_b" class="lbtn" aria-label="Language"></button></div>
 <div id="aw"><div id="hero"><div class="seal">文</div><h2 id="h_t"></h2><p id="h_p"></p><div class="feats"><div><b id="h_f1"></b><span id="h_d1"></span></div><div><b id="h_f2"></b><span id="h_d2"></span></div></div><div class="chips" id="h_c"></div></div>
-<div id="auth" class="card"><h3 id="at"></h3><input id="em" type="email" autocomplete="email"><input id="pw" type="password" autocomplete="current-password"><button id="li"></button><button id="su" class="s"></button><div id="aerr" class="err"></div></div></div>
+<div id="auth" class="card ac"><h3 id="at"></h3><input id="em" type="email" autocomplete="email"><input id="pw" type="password" autocomplete="current-password"><a href="#" id="fg" class="fg"></a><button id="li"></button><button id="su" class="s"></button><div id="aerr" class="err"></div></div>
+<div id="rec" class="card ac" style="display:none"><h3 id="rt"></h3><p id="rp" class="sub"></p><input id="rem" type="email" autocomplete="email"><button id="rs"></button><div id="rmsg" class="err"></div><a href="#" id="rb" class="fg" style="justify-content:center"></a></div>
+<div id="npw" class="card ac" style="display:none"><h3 id="nt"></h3><input id="np" type="password" autocomplete="new-password"><button id="ns"></button><div id="nmsg" class="err"></div></div></div>
 <div id="app" style="display:none">
 <div class="tabs"><button id="tc" class="tab on"></button><button id="tt" class="tab"></button></div>
 <div id="vcarta">
@@ -326,6 +357,10 @@ Object.assign(L.pt,{at:'Entre para usar',em:'E-mail',pw:'Senha (mínimo 6 caract
 Object.assign(L.en,{at:'Sign in to use the app',em:'Email',pw:'Password (min. 6 characters)',login:'Sign in',signup:'Create account',logout:'Sign out',chk:'Account created. Check your email and confirm to sign in.',bad:'Wrong email or password.'});
 Object.assign(L.es,{at:'Inicia sesión para usar',em:'Correo',pw:'Contraseña (mín. 6 caracteres)',login:'Entrar',signup:'Crear cuenta',logout:'Salir',chk:'Cuenta creada. Revisa tu correo y confirma para entrar.',bad:'Correo o contraseña incorrectos.'});
 Object.assign(L.ja,{at:'ログインして利用',em:'メール',pw:'パスワード（6文字以上）',login:'ログイン',signup:'アカウント作成',logout:'ログアウト',chk:'アカウントを作成しました。メールを確認してください。',bad:'メールまたはパスワードが違います。'});
+Object.assign(L.pt,{"fg": "Esqueci minha senha", "rt": "Esqueceu a senha?", "rp": "Digite o e-mail da sua conta. Enviaremos um link para você criar uma senha nova.", "rs": "Enviar link", "rb": "Voltar para entrar", "rok": "Se esse e-mail tiver conta, o link foi enviado. Confira também o spam.", "rfail": "Não foi possível enviar agora. Escreva para liveshopino@gmail.com e ajudamos.", "rlim": "Muitas tentativas. Aguarde alguns minutos.", "rbad": "Digite um e-mail válido.", "nt": "Criar senha nova", "np": "Nova senha (mínimo 6 caracteres)", "ns": "Salvar senha", "nbad": "Link expirado ou inválido. Peça um novo link."});
+Object.assign(L.en,{"fg": "Forgot password?", "rt": "Forgot your password?", "rp": "Enter your account email. We will send you a link to create a new password.", "rs": "Send link", "rb": "Back to sign in", "rok": "If that email has an account, the link was sent. Check spam too.", "rfail": "Could not send right now. Email liveshopino@gmail.com and we will help.", "rlim": "Too many attempts. Wait a few minutes.", "rbad": "Enter a valid email.", "nt": "Create a new password", "np": "New password (min. 6 characters)", "ns": "Save password", "nbad": "Link expired or invalid. Request a new one."});
+Object.assign(L.es,{"fg": "Olvidé mi contraseña", "rt": "¿Olvidaste la contraseña?", "rp": "Escribe el correo de tu cuenta. Te enviaremos un enlace para crear una contraseña nueva.", "rs": "Enviar enlace", "rb": "Volver a entrar", "rok": "Si ese correo tiene cuenta, el enlace fue enviado. Revisa también el spam.", "rfail": "No se pudo enviar ahora. Escribe a liveshopino@gmail.com y te ayudamos.", "rlim": "Demasiados intentos. Espera unos minutos.", "rbad": "Escribe un correo válido.", "nt": "Crear contraseña nueva", "np": "Nueva contraseña (mín. 6 caracteres)", "ns": "Guardar contraseña", "nbad": "Enlace vencido o inválido. Pide uno nuevo."});
+Object.assign(L.ja,{"fg": "パスワードをお忘れですか？", "rt": "パスワードの再設定", "rp": "アカウントのメールアドレスを入力してください。新しいパスワードを作成するためのリンクを送ります。", "rs": "リンクを送信", "rb": "ログインに戻る", "rok": "このメールアドレスに登録があれば、リンクを送信しました。迷惑メールも確認してください。", "rfail": "今は送信できません。liveshopino@gmail.com までご連絡ください。", "rlim": "試行回数が多すぎます。数分後にお試しください。", "rbad": "正しいメールアドレスを入力してください。", "nt": "新しいパスワードを作成", "np": "新しいパスワード（6文字以上）", "ns": "パスワードを保存", "nbad": "リンクの期限切れ、または無効です。もう一度リクエストしてください。"});
 Object.assign(L.pt,{cam:'📷 Tirar foto',gal:'🖼️ Galeria',hint:'Cartas da prefeitura, contas, contratos e impostos. Se a câmera não abrir, permita o acesso à câmera nas configurações do navegador (ícone ao lado do endereço).',rest:'Restam {n} de {t} cartas grátis neste mês',rmv:'✕ Remover foto',fail:'Não foi possível ler a carta agora. Tente de novo com uma foto mais nítida.',priv:'Política de Privacidade',dis:'A explicação é gerada por IA e pode conter erros. Confirme valores e prazos com o remetente.'});
 Object.assign(L.en,{cam:'📷 Take photo',gal:'🖼️ Gallery',hint:'City hall letters, bills, contracts and taxes. If the camera does not open, allow camera access in your browser settings (icon next to the address).',rest:'{n} of {t} free letters left this month',rmv:'✕ Remove photo',fail:'Could not read the letter right now. Try again with a clearer photo.',priv:'Privacy Policy',dis:'The explanation is AI-generated and may contain errors. Confirm amounts and deadlines with the sender.'});
 Object.assign(L.es,{cam:'📷 Tomar foto',gal:'🖼️ Galería',hint:'Cartas del ayuntamiento, facturas, contratos e impuestos. Si la cámara no se abre, permite el acceso a la cámara en los ajustes del navegador.',rest:'Quedan {n} de {t} cartas gratis este mes',rmv:'✕ Quitar foto',fail:'No se pudo leer la carta ahora. Inténtalo con una foto más nítida.',priv:'Política de privacidad',dis:'La explicación la genera una IA y puede tener errores. Confirma importes y plazos con el remitente.'});
@@ -372,7 +407,7 @@ function ui(){
   if(lim()===PASS_LIMIT){pe.textContent=t('passon').replace('{d}',new Date(ATE).toLocaleDateString())}
   else if(PAY){if(left()<=0){pe.appendChild(mk('div',t('lim'),'warnbox'))}buyBtns().forEach(x=>pe.appendChild(x))}
   document.documentElement.lang=lang;document.documentElement.dir=(lang==='ar'||lang==='ur'||lang==='fa')?'rtl':'ltr';
-  $('nm').textContent='📮 '+t('nm');document.title=t('nm');$('at').textContent=t('at');$('em').placeholder=t('em');$('pw').placeholder=t('pw');$('li').textContent=t('login');$('su').textContent=t('signup');$('lo').textContent=t('logout');
+  $('nm').textContent='📮 '+t('nm');document.title=t('nm');$('at').textContent=t('at');$('em').placeholder=t('em');$('pw').placeholder=t('pw');$('li').textContent=t('login');$('su').textContent=t('signup');$('fg').textContent=t('fg');$('rt').textContent=t('rt');$('rp').textContent=t('rp');$('rem').placeholder=t('em');$('rs').textContent=t('rs');$('rb').textContent=t('rb');$('nt').textContent=t('nt');$('np').placeholder=t('np');$('ns').textContent=t('ns');$('lo').textContent=t('logout');
   
   $('tc').textContent=t('tabc');$('tt').textContent=t('tabt');
   $('paste').textContent='📋 '+t('paste');$('mic').textContent='🎤';$('mic').title=t('mic');
@@ -497,7 +532,8 @@ async function loadAll(){
   }catch(e){}
   ui();
 }
-function gate(){const on=!!S;document.body.classList.toggle('out',!on);$('hero').style.display=on?'none':'block';$('auth').style.display=on?'none':'block';$('app').style.display=on?'block':'none';if(on)loadAll();else ui()}
+let MODE='in',RTK='',RRT='',REX=3600,RERR=0;
+function gate(){const on=!!S;document.body.classList.toggle('out',!on);$('hero').style.display=on?'none':'block';$('auth').style.display=(on||MODE!=='in')?'none':'block';$('rec').style.display=(!on&&MODE==='rec')?'block':'none';$('npw').style.display=(!on&&MODE==='new')?'block':'none';$('app').style.display=on?'block':'none';if(on)loadAll();else ui()}
 $('li').onclick=()=>auth('in');$('su').onclick=()=>auth('up');$('lo').onclick=out;
 $('go').addEventListener('click',async()=>{
   const err=$('err');err.style.color='var(--ac)';err.textContent='';
@@ -629,7 +665,29 @@ H=[];
 lang=ld('l',null)||(()=>{const n=(navigator.language||'pt').slice(0,2);return LN[n]?n:'pt'})();
 popLang();sel.value=lang;$('from').value=lang;$('to').value=lang==='ja'?'en':'ja';
 sel.onchange=()=>{lang=sel.value;sv('l',lang);ui()};
-ui();gate();
+(function(){const h=location.hash.replace(/^#/,'');if(!h)return;const q=new URLSearchParams(h);
+ if(q.get('type')==='recovery'&&q.get('access_token')){RTK=q.get('access_token');RRT=q.get('refresh_token')||'';REX=+q.get('expires_in')||3600;S=null;sv('s',null);MODE='new'}
+ else if(q.get('error')||q.get('error_code')){MODE='rec';RERR=1}
+ if(MODE!=='in')history.replaceState(null,'',location.pathname+location.search)})();
+function mode(m){MODE=m;gate()}
+$('fg').onclick=e=>{e.preventDefault();$('rem').value=$('em').value;$('rmsg').textContent='';mode('rec')};
+$('rb').onclick=e=>{e.preventDefault();$('aerr').textContent='';mode('in')};
+$('rs').onclick=async()=>{const m=$('rmsg'),e=$('rem').value.trim(),b=$('rs');m.style.color='var(--ac)';m.textContent='';
+ if(!/^\S+@\S+\.\S+$/.test(e)){m.textContent=t('rbad');return}
+ b.disabled=true;
+ try{const r=await fetch(SB+'/auth/v1/recover?redirect_to='+encodeURIComponent(location.origin+location.pathname),{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({email:e})});
+  if(r.ok){m.style.color='var(--mut)';m.textContent=t('rok')}else m.textContent=r.status===429?t('rlim'):t('rfail')}
+ catch(x){m.textContent=t('rfail')}
+ b.disabled=false};
+$('ns').onclick=async()=>{const m=$('nmsg'),p=$('np').value,b=$('ns');m.style.color='var(--ac)';m.textContent='';
+ if(p.length<6){m.textContent=t('np');return}
+ b.disabled=true;
+ try{const r=await fetch(SB+'/auth/v1/user',{method:'PUT',headers:{apikey:KEY,Authorization:'Bearer '+RTK,'Content-Type':'application/json'},body:JSON.stringify({password:p})});
+  if(r.ok){setS({access_token:RTK,refresh_token:RRT,expires_in:REX});RTK='';mode('in')}
+  else{const d=await r.json().catch(()=>({}));m.textContent=(r.status===401||r.status===403)?t('nbad'):(d.msg||d.message||t('nbad'))}}
+ catch(x){m.textContent=t('nbad')}
+ b.disabled=false};
+ui();gate();if(RERR)$('rmsg').textContent=t('nbad');
 </script>
 </body>
 </html>
