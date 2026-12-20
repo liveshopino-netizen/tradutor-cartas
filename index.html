@@ -113,6 +113,7 @@ input[type=email],input[type=password]{width:100%;border:1px solid var(--bd);bor
 :root[data-theme="dark"] .ac button.s{color:#FF9FBF;border-color:#FF5C93}
 :root[data-theme="dark"] .ac .fg{color:#FF9FBF}
 :root[data-theme="dark"] .ac .sub{color:#e6c4d3}
+#del{color:var(--mut);border-color:var(--bd)}
 </style>
 </head>
 <body>
@@ -160,8 +161,9 @@ input[type=email],input[type=password]{width:100%;border:1px solid var(--bd);bor
 <div id="tout"></div>
 </div>
 
-<p class="sub"><small id="dis"></small><br><small><a id="pl" href="privacy.html"></a> · <a href="tokushoho.html">特定商取引法に基づく表記</a></small></p>
+<p class="sub"><small id="dis"></small><br><small><a id="pl" href="privacy.html"></a> <span id="tk">· <a href="tokushoho.html">特定商取引法に基づく表記</a></span></small></p>
 <button id="lo" class="s"></button>
+<button id="del" class="s"></button><div id="delmsg" class="err"></div>
 </div>
 </main>
 <div id="lp"><div id="lpp"><input id="lps" type="search" autocomplete="off" autocapitalize="off" spellcheck="false"><div id="lpl"></div></div></div>
@@ -361,6 +363,10 @@ Object.assign(L.pt,{"fg": "Esqueci minha senha", "rt": "Esqueceu a senha?", "rp"
 Object.assign(L.en,{"fg": "Forgot password?", "rt": "Forgot your password?", "rp": "Enter your account email. We will send you a link to create a new password.", "rs": "Send link", "rb": "Back to sign in", "rok": "If that email has an account, the link was sent. Check spam too.", "rfail": "Could not send right now. Email liveshopino@gmail.com and we will help.", "rlim": "Too many attempts. Wait a few minutes.", "rbad": "Enter a valid email.", "nt": "Create a new password", "np": "New password (min. 6 characters)", "ns": "Save password", "nbad": "Link expired or invalid. Request a new one."});
 Object.assign(L.es,{"fg": "Olvidé mi contraseña", "rt": "¿Olvidaste la contraseña?", "rp": "Escribe el correo de tu cuenta. Te enviaremos un enlace para crear una contraseña nueva.", "rs": "Enviar enlace", "rb": "Volver a entrar", "rok": "Si ese correo tiene cuenta, el enlace fue enviado. Revisa también el spam.", "rfail": "No se pudo enviar ahora. Escribe a liveshopino@gmail.com y te ayudamos.", "rlim": "Demasiados intentos. Espera unos minutos.", "rbad": "Escribe un correo válido.", "nt": "Crear contraseña nueva", "np": "Nueva contraseña (mín. 6 caracteres)", "ns": "Guardar contraseña", "nbad": "Enlace vencido o inválido. Pide uno nuevo."});
 Object.assign(L.ja,{"fg": "パスワードをお忘れですか？", "rt": "パスワードの再設定", "rp": "アカウントのメールアドレスを入力してください。新しいパスワードを作成するためのリンクを送ります。", "rs": "リンクを送信", "rb": "ログインに戻る", "rok": "このメールアドレスに登録があれば、リンクを送信しました。迷惑メールも確認してください。", "rfail": "今は送信できません。liveshopino@gmail.com までご連絡ください。", "rlim": "試行回数が多すぎます。数分後にお試しください。", "rbad": "正しいメールアドレスを入力してください。", "nt": "新しいパスワードを作成", "np": "新しいパスワード（6文字以上）", "ns": "パスワードを保存", "nbad": "リンクの期限切れ、または無効です。もう一度リクエストしてください。"});
+Object.assign(L.pt,{"limp": "Você usou todas as cartas grátis deste mês. Elas voltam no próximo mês.", "tlimp": "Você usou as traduções grátis deste mês. Elas voltam no próximo mês.", "del": "Excluir minha conta", "delc": "Toque de novo para confirmar", "delw": "Isso apaga sua conta e todo o histórico. Não dá para desfazer.", "deld": "Conta excluída.", "delf": "Não foi possível excluir agora. Tente de novo ou escreva para liveshopino@gmail.com."});
+Object.assign(L.en,{"limp": "You used all free letters this month. They come back next month.", "tlimp": "You used your free translations this month. They come back next month.", "del": "Delete my account", "delc": "Tap again to confirm", "delw": "This deletes your account and all history. It cannot be undone.", "deld": "Account deleted.", "delf": "Could not delete right now. Try again or email liveshopino@gmail.com."});
+Object.assign(L.es,{"limp": "Usaste todas las cartas gratis de este mes. Vuelven el próximo mes.", "tlimp": "Usaste las traducciones gratis de este mes. Vuelven el próximo mes.", "del": "Eliminar mi cuenta", "delc": "Toca de nuevo para confirmar", "delw": "Esto borra tu cuenta y todo el historial. No se puede deshacer.", "deld": "Cuenta eliminada.", "delf": "No se pudo eliminar ahora. Inténtalo de nuevo o escribe a liveshopino@gmail.com."});
+Object.assign(L.ja,{"limp": "今月の無料の手紙説明を使い切りました。来月また使えます。", "tlimp": "今月の無料翻訳を使い切りました。来月また使えます。", "del": "アカウントを削除", "delc": "もう一度タップして確認", "delw": "アカウントと履歴がすべて削除されます。元に戻せません。", "deld": "アカウントを削除しました。", "delf": "今は削除できません。もう一度お試しいただくか、liveshopino@gmail.com までご連絡ください。"});
 Object.assign(L.pt,{cam:'📷 Tirar foto',gal:'🖼️ Galeria',hint:'Cartas da prefeitura, contas, contratos e impostos. Se a câmera não abrir, permita o acesso à câmera nas configurações do navegador (ícone ao lado do endereço).',rest:'Restam {n} de {t} cartas grátis neste mês',rmv:'✕ Remover foto',fail:'Não foi possível ler a carta agora. Tente de novo com uma foto mais nítida.',priv:'Política de Privacidade',dis:'A explicação é gerada por IA e pode conter erros. Confirme valores e prazos com o remetente.'});
 Object.assign(L.en,{cam:'📷 Take photo',gal:'🖼️ Gallery',hint:'City hall letters, bills, contracts and taxes. If the camera does not open, allow camera access in your browser settings (icon next to the address).',rest:'{n} of {t} free letters left this month',rmv:'✕ Remove photo',fail:'Could not read the letter right now. Try again with a clearer photo.',priv:'Privacy Policy',dis:'The explanation is AI-generated and may contain errors. Confirm amounts and deadlines with the sender.'});
 Object.assign(L.es,{cam:'📷 Tomar foto',gal:'🖼️ Galería',hint:'Cartas del ayuntamiento, facturas, contratos e impuestos. Si la cámara no se abre, permite el acceso a la cámara en los ajustes del navegador.',rest:'Quedan {n} de {t} cartas gratis este mes',rmv:'✕ Quitar foto',fail:'No se pudo leer la carta ahora. Inténtalo con una foto más nítida.',priv:'Política de privacidad',dis:'La explicación la genera una IA y puede tener errores. Confirma importes y plazos con el remitente.'});
@@ -386,6 +392,7 @@ Object.assign(L.en,{tabc:'📮 Letter',tabt:'🌐 Translator',paste:'Paste',mic:
 Object.assign(L.es,{tabc:'📮 Carta',tabt:'🌐 Traductor',paste:'Pegar',mic:'Hablar',tph:'Escribe o habla el texto',tgo:'Traducir',auto:'Detectar idioma',trest:'Quedan {n} de {t} traducciones gratis este mes',tunl:'✅ Traducciones ilimitadas con el pase',tlim:'Usaste las traducciones gratis de este mes. Compra un pase para continuar.',micdeny:'Permite el micrófono en los ajustes del navegador.',micfail:'No se puede usar el micrófono en este dispositivo.',copy:'Copiar',listen:'🔊 Escuchar',yomi:'Lectura'});
 Object.assign(L.ja,{tabc:'📮 手紙',tabt:'🌐 翻訳',paste:'貼り付け',mic:'話す',tph:'文章を入力または音声入力',tgo:'翻訳する',auto:'言語を自動検出',trest:'今月の無料翻訳は残り{n}/{t}回',tunl:'✅ パスで翻訳し放題',tlim:'今月の無料翻訳を使い切りました。続けるにはパスをご購入ください。',micdeny:'ブラウザの設定でマイクを許可してください。',micfail:'この端末ではマイクを使えません。',copy:'コピー',listen:'🔊 再生',yomi:'読み方'});
 ['zh','vi','tl','ko','id'].forEach(k=>{delete L[k].lim});
+const PLAY=(()=>{try{if(/[?&]src=play\b/.test(location.search)||(document.referrer||'').startsWith('android-app://'))sessionStorage.setItem('play','1');return sessionStorage.getItem('play')==='1'}catch(e){return /[?&]src=play\b/.test(location.search)}})();
 const FREE=3,PASS_LIMIT=50,PRICE='¥580',PRICEY='¥5.000',PAYY='https://buy.stripe.com/aFaaEX4q27kb5nNcjx0oM03',PAY='https://buy.stripe.com/eVqaEX5u6dIz2bB97l0oM02';
 let ATE=null;
 function lim(){return ATE&&new Date(ATE)>new Date()?PASS_LIMIT:FREE}
@@ -405,16 +412,16 @@ function ui(){
   $('free').textContent=t(lim()===PASS_LIMIT?'restp':'rest').replace('{n}',left()).replace('{t}',lim());
   const pe=$('pass');pe.textContent='';
   if(lim()===PASS_LIMIT){pe.textContent=t('passon').replace('{d}',new Date(ATE).toLocaleDateString())}
-  else if(PAY){if(left()<=0){pe.appendChild(mk('div',t('lim'),'warnbox'))}buyBtns().forEach(x=>pe.appendChild(x))}
+  else if(PAY){if(left()<=0){pe.appendChild(mk('div',PLAY?t('limp'):t('lim'),'warnbox'))}if(!PLAY)buyBtns().forEach(x=>pe.appendChild(x))}
   document.documentElement.lang=lang;document.documentElement.dir=(lang==='ar'||lang==='ur'||lang==='fa')?'rtl':'ltr';
-  $('nm').textContent='📮 '+t('nm');document.title=t('nm');$('at').textContent=t('at');$('em').placeholder=t('em');$('pw').placeholder=t('pw');$('li').textContent=t('login');$('su').textContent=t('signup');$('fg').textContent=t('fg');$('rt').textContent=t('rt');$('rp').textContent=t('rp');$('rem').placeholder=t('em');$('rs').textContent=t('rs');$('rb').textContent=t('rb');$('nt').textContent=t('nt');$('np').placeholder=t('np');$('ns').textContent=t('ns');$('lo').textContent=t('logout');
+  $('nm').textContent='📮 '+t('nm');document.title=t('nm');$('at').textContent=t('at');$('em').placeholder=t('em');$('pw').placeholder=t('pw');$('li').textContent=t('login');$('su').textContent=t('signup');$('fg').textContent=t('fg');$('del').textContent=t(DELARM?'delc':'del');if(!DELARM)$('delmsg').textContent='';$('rt').textContent=t('rt');$('rp').textContent=t('rp');$('rem').placeholder=t('em');$('rs').textContent=t('rs');$('rb').textContent=t('rb');$('nt').textContent=t('nt');$('np').placeholder=t('np');$('ns').textContent=t('ns');$('lo').textContent=t('logout');
   
   $('tc').textContent=t('tabc');$('tt').textContent=t('tabt');
   $('paste').textContent='📋 '+t('paste');$('mic').textContent='🎤';$('mic').title=t('mic');
   $('tt_in').placeholder=t('tph');$('tgo').textContent=t('tgo');$('tcam').textContent=t('cam');$('tgal').textContent=t('gal');
   $('from').options[0].textContent='🌐 '+t('auto');
   $('tfree').textContent=lim()===PASS_LIMIT?t('tunl'):t('trest').replace('{n}',TREM).replace('{t}',TFREE);
-  const tp=$('tpass');tp.textContent='';if(lim()!==PASS_LIMIT&&PAY){buyBtns().forEach(x=>tp.appendChild(x))}
+  const tp=$('tpass');tp.textContent='';if(lim()!==PASS_LIMIT&&PAY&&!PLAY){buyBtns().forEach(x=>tp.appendChild(x))}
   drawDl();drawHist();refreshBtns();heroUI();
 }
 function card(d,box){
@@ -532,7 +539,7 @@ async function loadAll(){
   }catch(e){}
   ui();
 }
-let MODE='in',RTK='',RRT='',REX=3600,RERR=0;
+let DELARM=0,MODE='in',RTK='',RRT='',REX=3600,RERR=0;
 function gate(){const on=!!S;document.body.classList.toggle('out',!on);$('hero').style.display=on?'none':'block';$('auth').style.display=(on||MODE!=='in')?'none':'block';$('rec').style.display=(!on&&MODE==='rec')?'block':'none';$('npw').style.display=(!on&&MODE==='new')?'block':'none';$('app').style.display=on?'block':'none';if(on)loadAll();else ui()}
 $('li').onclick=()=>auth('in');$('su').onclick=()=>auth('up');$('lo').onclick=out;
 $('go').addEventListener('click',async()=>{
@@ -601,7 +608,7 @@ $('tgo').onclick=async()=>{
     if(tblob){body.image=await b64(await shrink(tblob));body.media_type='image/jpeg'}
     const r=await api('/functions/v1/traduzir',{method:'POST',body:JSON.stringify(body)});
     let d={};try{d=await r.json()}catch(e){}
-    if(r.status===402){TREM=0;ui();er.textContent=t('tlim');return}
+    if(r.status===402){TREM=0;ui();er.textContent=t(PLAY?'tlimp':'tlim');return}
     if(!r.ok||d.traducao==null){console.error(d);er.textContent=t('tfail')+' ['+String(d.error||r.status).slice(0,60)+']';return}
     if(typeof d.traducao==='string'&&/^\s*\{\s*"traducao"/.test(d.traducao)){
       const raw=d.traducao;let ok=false;
@@ -687,6 +694,16 @@ $('ns').onclick=async()=>{const m=$('nmsg'),p=$('np').value,b=$('ns');m.style.co
   else{const d=await r.json().catch(()=>({}));m.textContent=(r.status===401||r.status===403)?t('nbad'):(d.msg||d.message||t('nbad'))}}
  catch(x){m.textContent=t('nbad')}
  b.disabled=false};
+$('del').onclick=async()=>{const b=$('del'),m=$('delmsg');m.style.color='var(--ac)';
+ if(!DELARM){DELARM=1;b.textContent=t('delc');m.textContent=t('delw');setTimeout(()=>{if(DELARM){DELARM=0;ui()}},8000);return}
+ b.disabled=true;
+ try{const r=await api('/functions/v1/excluir-conta',{method:'POST',body:'{}'});
+  if(r.ok){DELARM=0;sv('em','');out();const a=$('aerr');a.style.color='var(--mut)';a.textContent=t('deld');b.disabled=false;return}
+  m.textContent=t('delf')}
+ catch(x){m.textContent=t('delf')}
+ DELARM=0;b.disabled=false;b.textContent=t('del')};
+if(PLAY){const tk=$('tk');if(tk)tk.style.display='none'}
+if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
 ui();gate();if(RERR)$('rmsg').textContent=t('nbad');
 </script>
 </body>
