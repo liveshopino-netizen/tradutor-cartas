@@ -496,10 +496,10 @@ async function shrink(b){
     w=src.naturalWidth;h=src.naturalHeight;
   }
   if(!w||!h)throw new Error('Image format not supported (use JPEG/PNG)'+(window.__he?' ['+window.__he+']':''));
-  const s=Math.min(1,1600/Math.max(w,h));
+  const s=Math.min(1,1400/Math.max(w,h));
   const c=document.createElement('canvas');c.width=Math.round(w*s);c.height=Math.round(h*s);
   c.getContext('2d').drawImage(src,0,0,c.width,c.height);
-  const out=await new Promise(r=>c.toBlob(r,'image/jpeg',0.85));
+  const out=await new Promise(r=>c.toBlob(r,'image/jpeg',0.8));
   if(!out)throw new Error('Could not convert image');return out;
 }
 const SB='https://rfdojwnqujjubvmlnbrw.supabase.co',KEY='sb_publishable_CV9g-_meWHXPjAT2Zem60Q_V-7S_RPt';
@@ -552,8 +552,8 @@ $('go').addEventListener('click',async()=>{
   try{
     const body={lang,langName:ENN[lang],text:txt||undefined};
     if(blob){step('1/3 Preparando a foto...');body.image=await withTO((async()=>b64(await shrink(blob)))(),30000,'preparar a foto');body.media_type='image/jpeg'}
-    step('2/3 Enviando e lendo a carta (pode levar até 1 minuto)...');
-    const r=await withTO(api('/functions/v1/quick-function',{method:'POST',body:JSON.stringify(body)}),100000,'resposta do servidor');
+    const t0=Date.now();step('2/3 Lendo a carta... 0 s');const tk=setInterval(()=>step('2/3 Lendo a carta... '+Math.round((Date.now()-t0)/1000)+' s'),1000);
+    let r;try{r=await withTO(api('/functions/v1/quick-function',{method:'POST',body:JSON.stringify(body)}),100000,'resposta do servidor')}finally{clearInterval(tk)}
     step('3/3 Montando a explicação...');
     let d={};try{d=await withTO(r.json(),15000,'ler a resposta')}catch(e){}
     if(r.status===402){REM=0;ui();err.style.color='var(--ac)';err.textContent=t('lim');return}
