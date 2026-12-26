@@ -55,7 +55,8 @@ a{color:var(--ac)}
 .pickrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .pickrow label.pick{padding:20px 6px;border-style:solid;background:var(--bg)}
 #pks{color:var(--mut);font-size:13px;margin-top:10px}
-input[type=email],input[type=password]{width:100%;border:1px solid var(--bd);border-radius:10px;padding:11px;background:transparent;color:var(--tx);font:inherit;margin-bottom:8px}
+.pww{position:relative}.pww input{padding-right:46px}.pww .pwb{position:absolute;right:0;top:0;height:46px;width:46px;min-height:0;border:0;border-radius:10px;background:transparent;box-shadow:none;color:var(--mut);font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center;padding:0;margin:0;cursor:pointer}
+input[type=email],input[type=password],input.pwv{width:100%;border:1px solid var(--bd);border-radius:10px;padding:11px;background:transparent;color:var(--tx);font:inherit;margin-bottom:8px}
 
 .lbtn{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:6px 26px 6px 10px;font:inherit;font-size:14px;font-weight:400;max-width:46%;width:auto;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;position:relative;text-align:left}
 .lbtn::after{content:'▾';position:absolute;right:9px;top:50%;transform:translateY(-50%);color:var(--mut)}
@@ -714,6 +715,8 @@ $('del').onclick=async()=>{const b=$('del'),m=$('delmsg');m.style.color='var(--a
  catch(x){m.textContent=t('delf')}
  DELARM=0;b.disabled=false;b.textContent=t('del')};
 if(PLAY){const tk=$('tk');if(tk)tk.style.display='none'}
+(function(){['pw','np'].forEach(id=>{const i=document.getElementById(id);if(!i||i.parentNode.classList.contains('pww'))return;const w=document.createElement('div');w.className='pww';i.parentNode.insertBefore(w,i);w.appendChild(i);const b=document.createElement('button');b.type='button';b.className='pwb';b.textContent='\u{1F441}';b.setAttribute('aria-label','mostrar senha');b.onclick=()=>{const show=i.type==='password';i.type=show?'text':'password';i.classList.toggle('pwv',show);b.textContent=show?'\u{1F648}':'\u{1F441}';b.setAttribute('aria-label',show?'ocultar senha':'mostrar senha')};w.appendChild(b)})})();
+
 if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
 ui();gate();if(RERR)$('rmsg').textContent=t('nbad');
 </script>
