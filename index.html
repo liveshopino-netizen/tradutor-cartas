@@ -473,11 +473,16 @@ function drawHist(){
     d.appendChild(x);b.appendChild(d);
   });
 }
-function pick(e){
-  const f=e.target.files[0];if(!f)return;
-  blob=f;const pv=$('pv'),er=$('err');er.style.color='var(--mut)';er.textContent=t('ok');
-  const rd=new FileReader();rd.onload=()=>{pv.src=rd.result;pv.style.display='block';$('rm').style.display='inline-block'};rd.readAsDataURL(f);
-  e.target.value='';
+async function pick(e){
+  const inp=e.target,f=inp.files[0];if(!f)return;
+  const pv=$('pv'),er=$('err');er.style.color='var(--mut)';er.textContent='...';
+  let buf=null;try{buf=await f.arrayBuffer()}catch(x){buf=null}
+  const ty=f.type;inp.value='';
+  if(!buf||!buf.byteLength){blob=null;er.style.color='var(--ac)';er.textContent=t('fail')+' [foto ilegivel]';return}
+  let b=new Blob([buf],{type:ty||'image/jpeg'});
+  try{b=await withTO(shrink(b),30000,'preparar a foto')}catch(x){blob=null;er.style.color='var(--ac)';er.textContent=t('fail')+' ['+String((x&&x.message)||x).slice(0,70)+']';return}
+  blob=b;er.textContent=t('ok');
+  const rd=new FileReader();rd.onload=()=>{pv.src=rd.result;pv.style.display='block';$('rm').style.display='inline-block'};rd.readAsDataURL(b);
 }
 $('f').addEventListener('change',pick);$('fc').addEventListener('change',pick);
 $('rm').onclick=()=>{blob=null;$('pv').style.display='none';$('rm').style.display='none';$('err').textContent=''};
